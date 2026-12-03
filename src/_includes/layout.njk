@@ -1,0 +1,43 @@
+{#
+  MOLDURA DA PÁGINA: <head> (título, descrição, imagem de compartilhamento, links de idioma) e scripts.
+  Os textos vêm de src/_data/i18n/<idioma>.json (bloco "meta") e de src/_data/site.json;
+  normalmente não precisa mexer aqui.
+#}
+{%- set t = i18n[lang] -%}
+<!doctype html>
+<html lang="{{ t.meta.htmlLang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ t.meta.title }}</title>
+  <meta name="description" content="{{ t.meta.description }}">
+
+  <!-- Versões em outros idiomas (para o Google). x-default = versão em inglês. -->
+{%- for code in languages %}
+  <link rel="alternate" hreflang="{{ i18n[code].meta.htmlLang }}" href="{{ site.url }}{{ i18n[code].meta.url }}">
+{%- endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ i18n.en.meta.url }}">
+
+  <!-- Open Graph (Facebook, WhatsApp, LinkedIn...).
+       Dica: preencha "url" em site.json com o domínio para a imagem virar um endereço completo. -->
+  <meta property="og:title" content="{{ t.meta.title }}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="{{ t.meta.ogLocale }}">
+  <meta property="og:image" content="{{ site.url }}{{ site.shareImage }}">
+  <meta property="og:description" content="{{ t.meta.shareDescription }}">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/style.css">
+  <!-- I18N = textos do idioma desta página usados pelo main.js (vêm do bloco "script" de src/_data/i18n/) -->
+  <script>var I18N = {{ t.script | dump | safe }};</script>
+  <!-- projects.<idioma>.js = lista de projetos do portfolio (gerada de src/projects/); main.js = comportamento da página -->
+  <script src="/assets/projects.{{ lang }}.js" defer></script>
+  <script src="/assets/main.js" defer></script>
+</head>
+<body>
+
+{{ content | safe }}
+
+</body>
+</html>

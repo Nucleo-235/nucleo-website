@@ -1,0 +1,25 @@
+{#
+  BARRA SUPERIOR (fixa no topo): logo, nome "Portfolio", botão de idioma (EN/PT) e botões do menu.
+  Os botões do portfolio só aparecem quando o portfolio está aberto.
+  Textos: bloco "header" e "langSwitch" de src/_data/i18n/<idioma>.json.
+#}
+{%- set other = i18n[t.langSwitch.to] %}
+  <header id="header">
+    <div class="current">
+      <a class="close-all" href="#main" title="{{ t.header.home }}"><img src="/assets/img/logo-header.png" alt="Nucleo" width="34" height="34"></a>
+      <!-- aparece em amarelo só quando o portfolio está aberto -->
+      <div class="current-page"><a class="open-portfolio" href="#portfolio">{{ t.header.portfolio }}</a></div>
+    </div>
+    <div class="menu">
+      <!-- troca de idioma: leva para a mesma página no outro idioma -->
+      <a class="lang-switch" href="{{ other.meta.url }}" hreflang="{{ other.meta.htmlLang }}" lang="{{ other.meta.htmlLang }}" title="{{ t.langSwitch.title }}" aria-label="{{ t.langSwitch.title }}">{{ t.langSwitch.label }}</a>
+      <!-- botões do portfolio: só aparecem com o portfolio aberto -->
+      <div class="sub-menu-links">
+        <a class="open-related-portfolio" href="#portfolio" title="{{ t.header.allProjects }}"><img src="/assets/img/icon-portfolio-related.png" alt="{{ t.header.allProjects }}" width="33" height="35"></a>
+        <a class="close-portfolio" href="#main" title="{{ t.header.closePortfolio }}"><img src="/assets/img/icon-close-menu.png" alt="{{ t.header.close }}" width="33" height="35"></a>
+      </div>
+      <button type="button" class="open-menu" title="{{ t.header.openMenu }}" aria-controls="menu" aria-expanded="false">
+        <img src="/assets/img/icon-menu.png" alt="{{ t.header.menu }}" width="33" height="35">
+      </button>
+    </div>
+  </header>

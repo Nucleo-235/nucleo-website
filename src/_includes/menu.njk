@@ -1,0 +1,21 @@
+{#
+  MENU (desliza da direita).
+  - Cada <li> é um item: href="#id-da-seção" leva até a seção.
+  - Para tirar um item, apague a linha <li>...</li> inteira.
+  - Textos: bloco "menu" de src/_data/i18n/<idioma>.json.
+  - O endereço do Facebook vem de src/_data/site.json.
+#}
+  <nav id="menu" aria-label="{{ t.menu.ariaLabel }}" aria-hidden="true">
+    <button type="button" class="close-menu" title="{{ t.menu.close }}">
+      <img src="/assets/img/icon-close-menu.png" alt="{{ t.menu.close }}" width="33" height="35">
+    </button>
+    <ul class="internal">
+      <li><a href="#main">{{ t.menu.home }}</a></li>
+      <li><a class="open-portfolio" href="#portfolio">{{ t.menu.portfolio }}</a></li>
+      <li><a href="#about">{{ t.menu.about }}</a></li>
+      <li><a href="#contact">{{ t.menu.contact }}</a></li>
+    </ul>
+    <ul class="social">
+      <li><a href="{{ site.facebook }}" target="_blank" rel="noopener"><img src="/assets/img/icon-facebook.png" alt="{{ t.menu.facebook }}" width="48" height="47"></a></li>
+    </ul>
+  </nav>

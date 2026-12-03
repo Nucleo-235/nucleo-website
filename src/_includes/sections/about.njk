@@ -1,0 +1,14 @@
+{#
+  SEÇÃO QUEM SOMOS.
+  Textos: bloco "about" de src/_data/i18n/en.json (inglês) e pt.json (português)
+  ("lead" é o começo em negrito, "text" é o resto do parágrafo).
+  Para tirar a seção, apague a linha dela em src/index.njk e o link "Quem Somos" em menu.njk e main.njk.
+#}
+    <section id="about">
+      <div class="content">
+        <h2>{{ t.about.title }}</h2>
+        <div class="text">
+          <p><strong>{{ t.about.lead }}</strong> {{ t.about.text }}</p>
+        </div>
+      </div>
+    </section>

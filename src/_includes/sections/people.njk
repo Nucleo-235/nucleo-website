@@ -1,0 +1,32 @@
+{#
+  SEÇÃO PESSOAS (carrossel: mostra uma pessoa por vez).
+  As pessoas NÃO ficam aqui: cada uma é um arquivo em src/people/ (português) e, para o
+  inglês, <nome>.en.md ao lado (veja o README). Sem o arquivo em inglês, aparece o texto em português.
+  A ordem segue o campo "order" de cada arquivo; a primeira aparece primeiro.
+  Sem foto, mostra as iniciais do nome.
+  Textos fixos (título, botão): bloco "people" de src/_data/i18n/<idioma>.json.
+#}
+    <section id="people">
+      <div class="content">
+        <h2>{{ t.people.title }}</h2>
+        <ul class="people-list">
+{% for item in collections.people | sortByOrder %}
+{%- set person = item | localize(lang, collections.peopleTranslations) %}
+          <li class="{{ person.data.type }}{% if loop.first %} active{% endif %}">
+            <div class="main">
+              <strong>{{ person.data.name }}</strong>
+              <div class="avatar">{% if person.data.photo %}<img src="{{ person.data.photo | abs }}" alt="{{ person.data.name }}" width="245" height="245" loading="lazy">{% else %}<span class="initials">{{ person.data.name | initials }}</span>{% endif %}</div>
+            </div>
+            <div class="details">
+              <span class="summary">{{ person.data.summary }}</span>
+              <div class="bio">{{ person.content | trim | safe }}</div>
+            </div>
+          </li>
+{% endfor %}
+        </ul>
+
+        <button type="button" class="goto-next" title="{{ t.people.next }}">
+          <img src="/assets/img/icon-next.png" alt="{{ t.people.next }}" width="30" height="59">
+        </button>
+      </div>
+    </section>
