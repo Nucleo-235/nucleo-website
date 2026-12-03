@@ -1,4 +1,6 @@
 ---
+# Oculto por enquanto. Para mostrar de novo, apague a linha abaixo.
+eleventyExcludeFromCollections: true
 name: Lucas Cordeiro
 type: partner
 order: 10

@@ -525,13 +525,12 @@ body.portfolio-open.viewing-project #header .open-related-portfolio { display: b
 #contact .form-status:empty { display: none; }
 #contact .form-status.error { color: #ffb3b3; }
 
-#contact .nucleo-info, #contact .address, #contact .links {
+#contact .nucleo-info, #contact .links {
   position: relative;
   font-size: 20px;
   color: var(--white);
 }
 #contact .nucleo-info img { width: 100%; max-width: 60%; margin-bottom: 20px; }
-#contact .address { font-size: 22px; }
 #contact .links a { color: var(--white); text-decoration: none; }
 
 @media (min-width: 740px), (orientation: landscape) {
@@ -543,7 +542,7 @@ body.portfolio-open.viewing-project #header .open-related-portfolio { display: b
   #contact label { display: block; }
   #contact .form-group-btn { text-align: right; }
   #contact input[type="submit"] { display: inline-block; width: auto; padding: 7px 45px; }
-  #contact .nucleo-info, #contact .address, #contact .links { float: right; width: 25%; }
+  #contact .nucleo-info, #contact .links { float: right; width: 25%; }
   #contact .nucleo-info img { max-width: 100%; }
 }
 

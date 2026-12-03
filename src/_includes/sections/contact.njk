@@ -58,11 +58,9 @@
         <div class="nucleo-info">
           <img src="assets/img/logo-white.svg" alt="Nucleo" width="579" height="119">
         </div>
-        <div class="address">
-          <p>{{ site.address | join("<br>\n          ") | safe }}</p>
-        </div>
+        {# Endereço e telefone foram tirados; para voltar, veja o histórico do git. #}
         <div class="links">
-          <div class="telephone"><p><a href="tel:{{ site.phone | replace(" ", "") | replace("-", "") }}">{{ site.phone }}</a></p></div>
+          <div class="email"><p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p></div>
         </div>
       </div>
     </section>
