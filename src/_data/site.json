@@ -1,8 +1,14 @@
 {
-  "_comentario": "Contatos e configurações usados em vários lugares do site (iguais nos dois idiomas). Edite só o que está entre aspas do lado direito. Título e descrições de cada idioma ficam em src/_data/i18n/en.json e pt.json (bloco \"meta\"). formEndpoint: endereço do Formspree (vazio = o botão Enviar abre o e-mail do visitante). url: domínio do site sem barra no fim (ex.: \"https://nucleo.house\"); quando preenchido, os links de idioma (hreflang) passam a usar o endereço completo, como o Google recomenda.",
-  "url": "",
+  "_comentario": "Contatos e configurações usados em vários lugares do site (iguais nos dois idiomas). Edite só o que está entre aspas do lado direito. Título e descrições de cada idioma ficam em src/_data/i18n/en.json e pt.json (bloco \"meta\"). formEndpoint: endereço do Formspree (vazio = o botão Enviar abre o e-mail do visitante). url: domínio do site sem barra no fim (ex.: \"https://nucleo.house\"); quando preenchido, os links de idioma (hreflang) passam a usar o endereço completo, como o Google recomenda. scheduleUrl: link de agendamento (ex.: Calendly); vazio = o botão \"Agendar conversa\" não aparece. gaMeasurementId: ID do Google Analytics 4 (ex.: \"G-XXXXXXXXXX\"); vazio = sem analytics. social: links de LinkedIn, Malt e Upwork; só aparecem no rodapé se preenchidos.",
+  "url": "https://nucleo.house",
   "shareImage": "/assets/img/cover.png",
   "email": "contato@nucleo.house",
-  "facebook": "http://facebook.com/nucleo235",
-  "formEndpoint": "https://formspree.io/f/xkjbwgjd"
+  "formEndpoint": "https://formspree.io/f/xkjbwgjd",
+  "scheduleUrl": "",
+  "gaMeasurementId": "",
+  "social": {
+    "linkedin": "",
+    "malt": "",
+    "upwork": ""
+  }
 }

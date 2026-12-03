@@ -1,14 +1,10 @@
 ---
 name: Fut Rank
-order: 120
-categories: [development, front-end-dev, back-end-dev, website]
+order: 40
+categories: [development, front-end-dev, back-end-dev]
 thumb: assets/img/projects/fut-rank-thumb.jpg
 image: assets/img/projects/fut-rank.jpg
 ---
-O Fut Rank começou do sonho de 3 amigos, que amam futebol e todos seus detalhes, que acredita e sempre vai acreditar, uma empresa que acredita no futebol brasileiro e com a missão de tornar o futebol amador cada vez mais profissional.
+O Fut Rank é uma startup que quer tornar o futebol amador cada vez mais profissional. O desafio era criar uma plataforma em que os peladeiros e seus times registrassem estatísticas e atividades, interagissem e disputassem quem é o melhor, com toda a gamificação necessária para a disputa ser divertida, e com custo baixo.
 
-Tínhamos como desafio, criar uma nova plataforma que permita os peladeiros e seus times de futebol amador a registrarem todas suas estatísticas e atividades. Um lugar onde os jogadores pudessem interagir, e disputar para ver quem é o melhor. A plataforma precisava de uma cara bonita, um custo baixo, e ser intuitiva, além de toda gamificação necessária para a disputa ser divertida.
-
-Logo de cara dividimos e priorizamos o mais importante para os jogadores, deixando como primeira etapa o ranking e a gamificação. E outras etapas planejadas para novas versões. Com isso conseguimos atingir uma plataforma sólida, rápida e com um custo otimizado para encaixar no bolso da Startup.
-
-A plataforma está em pleno funcionamento e com jogadores aproveitando as conquistas e disputas dentro dela. E em expansão. Como cereja do bolo, e com muita parceria entre fundadores e nucleo, conseguimos entregar um website responsivo para que todos os jogadores possam acessá-lo em qualquer dispositivo.
+Dividimos e priorizamos o que mais importava para os jogadores: a primeira etapa foi o ranking e a gamificação, com as demais etapas planejadas para versões futuras. O resultado foi uma plataforma sólida, rápida e com custo ajustado ao bolso da startup, em pleno funcionamento e com um site responsivo para qualquer dispositivo.

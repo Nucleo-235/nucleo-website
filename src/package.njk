@@ -1,0 +1,120 @@
+---
+layout: layout-page.njk
+# Uma página por pacote e idioma (10 no total). Texto e preços: src/_data/packages.js
+pagination:
+  data: packages
+  size: 1
+  alias: pkg
+permalink: "{{ pkg.permalink }}"
+eleventyComputed:
+  lang: "{{ pkg.lang }}"
+  metaTitle: "{{ pkg.metaTitle }}"
+  metaDescription: "{{ pkg.metaDescription }}"
+---
+{%- set ui = pkg.ui -%}
+{%- set hasSchedule = site.scheduleUrl -%}
+<article class="package">
+  <section class="package-hero">
+    <h1>{{ pkg.title }}</h1>
+    <p class="package-summary">{{ pkg.summary }}</p>
+    <p class="package-actions">
+      <a class="page-button" href="{{ pkg.interestUrl }}">{{ pkg.cta }}</a>
+      {%- if hasSchedule %}
+      <a class="page-button page-button-secondary" href="{{ site.scheduleUrl }}" rel="noopener" target="_blank">{{ ui.book }}</a>
+      {%- endif %}
+    </p>
+    <p class="package-delivery">{{ ui.delivery }}</p>
+  </section>
+
+  <section class="package-block">
+    <h2>{{ ui.who }}</h2>
+    <ul>
+      {%- for line in pkg.who %}
+      <li>{{ line }}</li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section class="package-block">
+    <h2>{{ ui.included }}</h2>
+    {%- if pkg.tiers %}
+    <div class="tiers">
+      {%- for tier in pkg.tiers %}
+      <div class="tier{% if tier.recommended %} tier-recommended{% endif %}">
+        {%- if tier.recommended %}<span class="tier-badge">{{ ui.recommended }}</span>{% endif %}
+        <h3>{{ tier.name }}</h3>
+        <p class="tier-price">{{ tier.price }}</p>
+        <p class="tier-tagline">{{ tier.tagline }}</p>
+        <ul>
+          {%- for item in tier.items %}
+          <li>{{ item }}</li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endfor %}
+    </div>
+    {%- else %}
+    <ul class="check-list">
+      {%- for item in pkg.items %}
+      <li>{{ item }}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </section>
+
+  <section class="package-block">
+    <h2>{{ ui.notIncluded }}</h2>
+    <ul>
+      {%- for item in pkg.notIncluded %}
+      <li>{{ item }}</li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section class="package-block">
+    <h2>{{ ui.how }}</h2>
+    <ol class="steps">
+      {%- for step in pkg.steps %}
+      <li><span class="step-when">{{ step.when }}</span><strong>{{ step.title }}</strong><span class="step-text">{{ step.text }}</span></li>
+      {%- endfor %}
+    </ol>
+  </section>
+
+  <section class="package-block package-price">
+    <h2>{{ ui.price }}</h2>
+    <p class="price-amount">{{ pkg.price.amount }}</p>
+    <p class="price-caption">{{ pkg.price.caption }}</p>
+    <ul>
+      {%- for note in pkg.price.notes %}
+      <li>{{ note }}</li>
+      {%- endfor %}
+      <li>{{ ui.support }}</li>
+      {%- if pkg.step0 %}
+      <li>{{ ui.step0 }}</li>
+      {%- endif %}
+      {%- if pkg.licenses %}
+      <li>{{ ui.licenses }}</li>
+      {%- endif %}
+    </ul>
+  </section>
+
+  <section class="package-block">
+    <h2>{{ ui.faq }}</h2>
+    {%- for item in pkg.faq %}
+    <details class="faq-item"{% if loop.first %} open{% endif %}>
+      <summary>{{ item.q }}</summary>
+      <p>{{ item.a }}</p>
+    </details>
+    {%- endfor %}
+  </section>
+
+  <section class="package-cta">
+    <p class="package-actions">
+      <a class="page-button" href="{{ pkg.interestUrl }}">{{ pkg.cta }}</a>
+      {%- if hasSchedule %}
+      <a class="page-button page-button-secondary" href="{{ site.scheduleUrl }}" rel="noopener" target="_blank">{{ ui.book }}</a>
+      {%- endif %}
+    </p>
+    <p class="package-delivery">{{ ui.contactNote }}</p>
+  </section>
+</article>
