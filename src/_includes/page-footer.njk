@@ -1,0 +1,19 @@
+{#
+  RODAPÉ SIMPLES das páginas internas. Links sociais e botão de agenda só aparecem se
+  preenchidos em src/_data/site.json (social.*, scheduleUrl).
+#}
+  <footer class="page-footer">
+    <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    {%- set hasSocial = site.social.linkedin or site.social.malt or site.social.upwork %}
+    {%- if hasSocial %}
+    <ul class="page-social">
+      {%- if site.social.linkedin %}<li><a href="{{ site.social.linkedin }}" rel="noopener" target="_blank">LinkedIn</a></li>{% endif %}
+      {%- if site.social.malt %}<li><a href="{{ site.social.malt }}" rel="noopener" target="_blank">Malt</a></li>{% endif %}
+      {%- if site.social.upwork %}<li><a href="{{ site.social.upwork }}" rel="noopener" target="_blank">Upwork</a></li>{% endif %}
+    </ul>
+    {%- endif %}
+    {%- if site.scheduleUrl %}
+    <p><a class="page-button page-button-secondary" href="{{ site.scheduleUrl }}" rel="noopener" target="_blank">{{ 'Book a call' if lang == 'en' else 'Agendar conversa' }}</a></p>
+    {%- endif %}
+    <p class="page-copy">&copy; Núcleo</p>
+  </footer>

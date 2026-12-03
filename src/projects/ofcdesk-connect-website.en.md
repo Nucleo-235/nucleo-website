@@ -1,8 +1,6 @@
 ---
-# Versão em INGLÊS de ofcdesk-connect-website.md. Aqui fica só o texto em inglês (depois do segundo ---)
-# e, se o nome mudar em inglês, a linha name:. Imagens, ordem, categorias e link
-# vêm de ofcdesk-connect-website.md. Se este arquivo não existir, o site em inglês usa o texto em português.
+# Versão em INGLÊS de ofcdesk-connect-website.md. Aqui fica só o texto em inglês (depois do segundo ---).
 ---
-Believing that the web and apps can make a real difference for its clients, ofcdesk needed a website that used the latest technologies to solve their problems (quotes, rendering and file conversion) as simply and intuitively as possible.
+ofcdesk needed a web system that solved its clients' problems (quotes, rendering and file conversion) in the simplest way possible.
 
-We organized the project around a feature roadmap so that every release delivered something useful to the client. We started with a beta website offering conversions only and handed it to beta testers, then built the full subscription/payment system. In the second phase (now underway), the website is getting a new block-rendering feature.
+The project was delivered in phases, following a feature roadmap in which every release brought something useful to the client: first a beta with conversions only, handed to beta testers; then the full subscription and payment system; and, in the next phase, a new block-rendering feature. Delivery by modules, each one in use before the next.

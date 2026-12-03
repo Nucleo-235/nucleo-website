@@ -9,6 +9,7 @@
    6. Botão "voltar ao topo"
    7. Formulário de contato
    8. Troca de idioma (EN/PT)
+   Todas as partes ignoram elementos que não existem (o script também roda nas páginas internas).
    Os projetos chegam em assets/projects.<idioma>.js (PROJECTS e CATEGORIES), gerado
    automaticamente a partir de src/projects/*.md e src/_data/categories.json.
    Os textos que este arquivo mostra (botão "Ver projeto", mensagens do formulário...)
@@ -47,7 +48,7 @@ var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data
 
   // Só deixa a página parada (sem rolar) enquanto o menu ou o portfolio estão abertos
   function updateScrollLock() {
-    var locked = menu.classList.contains('shown') || portfolio.classList.contains('shown');
+    var locked = (menu && menu.classList.contains('shown')) || (portfolio && portfolio.classList.contains('shown'));
     html.classList.toggle('noscroll', locked);
   }
 
@@ -57,38 +58,43 @@ var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data
   var openMenuButton = document.querySelector('.open-menu');
 
   function openMenu() {
+    if (!menu) return;
     menu.classList.add('shown');
     menu.removeAttribute('aria-hidden');
     menu.inert = false;
-    openMenuButton.setAttribute('aria-expanded', 'true');
+    if (openMenuButton) openMenuButton.setAttribute('aria-expanded', 'true');
     updateScrollLock();
-    menu.querySelector('.close-menu').focus();
+    var closeButton = menu.querySelector('.close-menu');
+    if (closeButton) closeButton.focus();
   }
 
   function closeMenu() {
-    if (!menu.classList.contains('shown')) return;
+    if (!menu || !menu.classList.contains('shown')) return;
     menu.classList.remove('shown');
     menu.setAttribute('aria-hidden', 'true');
     menu.inert = true;
-    openMenuButton.setAttribute('aria-expanded', 'false');
+    if (openMenuButton) openMenuButton.setAttribute('aria-expanded', 'false');
     updateScrollLock();
   }
 
-  menu.inert = true;
-  openMenuButton.addEventListener('click', openMenu);
-  menu.querySelector('.close-menu').addEventListener('click', closeMenu);
+  if (menu) {
+    menu.inert = true;
+    var closeMenuButton = menu.querySelector('.close-menu');
+    if (openMenuButton) openMenuButton.addEventListener('click', openMenu);
+    if (closeMenuButton) closeMenuButton.addEventListener('click', closeMenu);
+  }
 
 
   /* ---------- 3. Portfolio ---------- */
   var portfolio = document.getElementById('portfolio');
-  var grid = portfolio.querySelector('.portfolio-grid');
-  var projectList = portfolio.querySelector('ul.projects');
-  var emptyMessage = portfolio.querySelector('.portfolio-empty');
-  var projectContainer = portfolio.querySelector('.project-container');
-  var projectHolder = portfolio.querySelector('.project-list');
-  var previousLink = portfolio.querySelector('.move-to-previous');
-  var nextLink = portfolio.querySelector('.move-to-next');
-  var arrows = portfolio.querySelector('.project-container .actions');
+  var grid = portfolio && portfolio.querySelector('.portfolio-grid');
+  var projectList = portfolio && portfolio.querySelector('ul.projects');
+  var emptyMessage = portfolio && portfolio.querySelector('.portfolio-empty');
+  var projectContainer = portfolio && portfolio.querySelector('.project-container');
+  var projectHolder = portfolio && portfolio.querySelector('.project-list');
+  var previousLink = portfolio && portfolio.querySelector('.move-to-previous');
+  var nextLink = portfolio && portfolio.querySelector('.move-to-next');
+  var arrows = portfolio && portfolio.querySelector('.project-container .actions');
 
   // Ícone das categorias (o mesmo desenho do site antigo; a cor vem do CSS)
   var CATEGORY_ICON =
@@ -124,6 +130,7 @@ var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data
 
   // Monta a grade de miniaturas uma vez, a partir de PROJECTS
   function buildGrid() {
+    if (!portfolio || !projectList) return;
     projects.forEach(function (project) {
       var li = el('li', 'project project-thumb');
       var link = el('a', 'open-project item-container');
@@ -140,7 +147,7 @@ var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data
       li.appendChild(link);
       projectList.appendChild(li);
     });
-    emptyMessage.hidden = projects.length > 0;
+    if (emptyMessage) emptyMessage.hidden = projects.length > 0;
   }
 
   // Monta o detalhe de um projeto
@@ -187,6 +194,7 @@ var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data
   }
 
   function showPortfolio() {
+    if (!portfolio) return;
     closeMenu();
     portfolio.classList.add('shown');
     portfolio.removeAttribute('aria-hidden');
@@ -197,6 +205,7 @@ var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data
 
   // Abre o portfolio na grade de miniaturas
   function openPortfolio() {
+    if (!portfolio || !grid || !projectContainer) return;
     showPortfolio();
     portfolio.classList.remove('viewing-project');
     body.classList.remove('viewing-project');
@@ -208,6 +217,7 @@ var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data
   // Abre o portfolio já no projeto de número "index"
   function openProject(index) {
     var project = projects[index];
+    if (!portfolio || !project || !grid || !projectContainer || !projectHolder) return;
     showPortfolio();
     portfolio.classList.add('viewing-project');
     body.classList.add('viewing-project');
@@ -218,14 +228,14 @@ var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data
     projectHolder.appendChild(renderProject(project));
 
     var count = projects.length;
-    previousLink.href = '#' + projects[(index - 1 + count) % count].slug;
-    nextLink.href = '#' + projects[(index + 1) % count].slug;
-    arrows.hidden = count < 2;
+    if (previousLink) previousLink.href = '#' + projects[(index - 1 + count) % count].slug;
+    if (nextLink) nextLink.href = '#' + projects[(index + 1) % count].slug;
+    if (arrows) arrows.hidden = count < 2;
     portfolio.scrollTop = 0;
   }
 
   function closePortfolio() {
-    if (!portfolio.classList.contains('shown')) return;
+    if (!portfolio || !portfolio.classList.contains('shown')) return;
     portfolio.classList.remove('shown', 'viewing-project');
     portfolio.setAttribute('aria-hidden', 'true');
     portfolio.inert = true;
@@ -233,7 +243,7 @@ var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data
     updateScrollLock();
   }
 
-  portfolio.inert = true;
+  if (portfolio) portfolio.inert = true;
   buildGrid();
 
 
@@ -242,9 +252,13 @@ var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data
      #slug-do-projeto  → abre o projeto (se existir em PROJECTS)
      #id-de-uma-seção  → fecha o portfolio e rola até a seção
      qualquer outro #  → abre a grade (ex.: link de projeto que ainda não foi cadastrado) */
+  // âncoras de seção que nunca abrem o portfolio, mesmo que o elemento ainda não exista
+  var SECTION_HASHES = ['contact', 'offers', 'main'];
+
   function isPortfolioHash(hash) {
+    if (!portfolio) return false;
     var id = decodeURIComponent((hash || '').replace(/^#/, ''));
-    if (!id) return false;
+    if (!id || SECTION_HASHES.indexOf(id) >= 0) return false;
     if (id === 'portfolio' || findProject(id) >= 0) return true;
     return !document.getElementById(id);
   }
@@ -289,10 +303,10 @@ var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data
   // tecla Esc fecha menu e portfolio
   document.addEventListener('keydown', function (event) {
     if (event.key !== 'Escape') return;
-    if (menu.classList.contains('shown')) {
+    if (menu && menu.classList.contains('shown')) {
       closeMenu();
-      openMenuButton.focus();
-    } else if (portfolio.classList.contains('shown')) {
+      if (openMenuButton) openMenuButton.focus();
+    } else if (portfolio && portfolio.classList.contains('shown')) {
       closePortfolio();
       history.pushState(null, '', location.pathname + location.search);
     }
@@ -304,51 +318,54 @@ var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data
 
   /* ---------- 5. Pessoas (carrossel) ---------- */
   var peopleSection = document.getElementById('people');
+  if (peopleSection && peopleSection.querySelectorAll('.people-list > li').length && peopleSection.querySelector('.goto-next')) (function () {
   var people = peopleSection.querySelectorAll('.people-list > li');
-  var currentPerson = 0;
-  var AUTOPLAY_MS = 7000; // troca sozinho a cada 7 segundos (0 = desliga)
-  var autoplayTimer = null;
-  var peopleVisible = false;
-  var peoplePaused = false;
-
-  function showPerson(index) {
-    people[currentPerson].classList.remove('active');
-    people[currentPerson].setAttribute('aria-hidden', 'true');
-    currentPerson = (index + people.length) % people.length;
-    people[currentPerson].classList.add('active');
-    people[currentPerson].removeAttribute('aria-hidden');
-  }
-
-  people.forEach(function (li, i) {
-    if (li.classList.contains('active')) currentPerson = i;
-    else li.setAttribute('aria-hidden', 'true');
-  });
-
-  peopleSection.querySelector('.goto-next').addEventListener('click', function () {
-    showPerson(currentPerson + 1);
-    restartAutoplay();
-  });
-
-  function restartAutoplay() {
-    clearInterval(autoplayTimer);
-    autoplayTimer = null;
-    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (AUTOPLAY_MS && peopleVisible && !peoplePaused && !reduceMotion) {
-      autoplayTimer = setInterval(function () { showPerson(currentPerson + 1); }, AUTOPLAY_MS);
+    var currentPerson = 0;
+    var AUTOPLAY_MS = 7000; // troca sozinho a cada 7 segundos (0 = desliga)
+    var autoplayTimer = null;
+    var peopleVisible = false;
+    var peoplePaused = false;
+  
+    function showPerson(index) {
+      people[currentPerson].classList.remove('active');
+      people[currentPerson].setAttribute('aria-hidden', 'true');
+      currentPerson = (index + people.length) % people.length;
+      people[currentPerson].classList.add('active');
+      people[currentPerson].removeAttribute('aria-hidden');
     }
-  }
-
-  // só gira quando a seção está na tela e o mouse não está em cima
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      peopleVisible = entries[0].isIntersecting;
+  
+    people.forEach(function (li, i) {
+      if (li.classList.contains('active')) currentPerson = i;
+      else li.setAttribute('aria-hidden', 'true');
+    });
+  
+    peopleSection.querySelector('.goto-next').addEventListener('click', function () {
+      showPerson(currentPerson + 1);
       restartAutoplay();
-    }, { threshold: 0.3 }).observe(peopleSection);
-  }
-  peopleSection.addEventListener('mouseenter', function () { peoplePaused = true; restartAutoplay(); });
-  peopleSection.addEventListener('mouseleave', function () { peoplePaused = false; restartAutoplay(); });
-  peopleSection.addEventListener('focusin', function () { peoplePaused = true; restartAutoplay(); });
-  peopleSection.addEventListener('focusout', function () { peoplePaused = false; restartAutoplay(); });
+    });
+  
+    function restartAutoplay() {
+      clearInterval(autoplayTimer);
+      autoplayTimer = null;
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (AUTOPLAY_MS && peopleVisible && !peoplePaused && !reduceMotion) {
+        autoplayTimer = setInterval(function () { showPerson(currentPerson + 1); }, AUTOPLAY_MS);
+      }
+    }
+  
+    // só gira quando a seção está na tela e o mouse não está em cima
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        peopleVisible = entries[0].isIntersecting;
+        restartAutoplay();
+      }, { threshold: 0.3 }).observe(peopleSection);
+    }
+    peopleSection.addEventListener('mouseenter', function () { peoplePaused = true; restartAutoplay(); });
+    peopleSection.addEventListener('mouseleave', function () { peoplePaused = false; restartAutoplay(); });
+    peopleSection.addEventListener('focusin', function () { peoplePaused = true; restartAutoplay(); });
+    peopleSection.addEventListener('focusout', function () { peoplePaused = false; restartAutoplay(); });
+  
+  })();
 
 
   /* ---------- 6. Botão "voltar ao topo" ---------- */
@@ -357,6 +374,7 @@ var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data
   var FADE_AFTER = 1200;   // fica meio transparente depois de 1200px
 
   function updateBackToTop() {
+    if (!backToTop) return;
     var y = window.pageYOffset;
     backToTop.classList.toggle('cd-is-visible', y > SHOW_AFTER);
     backToTop.classList.toggle('cd-fade-out', y > FADE_AFTER);
@@ -364,7 +382,8 @@ var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data
   window.addEventListener('scroll', updateBackToTop, { passive: true });
   updateBackToTop();
 
-  backToTop.querySelector('a').addEventListener('click', function (event) {
+  var backToTopLink = backToTop && backToTop.querySelector('a');
+  if (backToTopLink) backToTopLink.addEventListener('click', function (event) {
     event.preventDefault();
     event.stopPropagation();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -373,57 +392,82 @@ var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data
 
   /* ---------- 7. Formulário de contato ---------- */
   var form = document.getElementById('contact-form');
-  var status = form.querySelector('.form-status');
-  var submitButton = form.querySelector('[type="submit"]');
+  if (form) (function () {
+    var status = form.querySelector('.form-status');
+    var submitButton = form.querySelector('[type="submit"]');
 
-  function setStatus(message, isError) {
-    status.textContent = message;
-    status.classList.toggle('error', !!isError);
-  }
-
-  form.addEventListener('submit', function (event) {
-    event.preventDefault();
-    var data = new FormData(form);
-
-    // Sem FORM_ENDPOINT: abre o e-mail do visitante com tudo preenchido
-    if (!FORM_ENDPOINT) {
-      var subject = t('mailSubject') + ' - ' + data.get('project_type') + ' (' + data.get('name') + ')';
-      var text =
-        t('mailName') + ': ' + data.get('name') + '\n' +
-        t('mailEmail') + ': ' + data.get('email') + '\n' +
-        t('mailProject') + ': ' + data.get('project_type') + '\n' +
-        t('mailBudget') + ': ' + data.get('budget') + '\n\n' +
-        data.get('message');
-      window.location.href = 'mailto:' + CONTACT_EMAIL +
-        '?subject=' + encodeURIComponent(subject) +
-        '&body=' + encodeURIComponent(text);
-      setStatus(t('mailOpened'));
-      return;
+    function setStatus(message, isError) {
+      status.textContent = message;
+      status.classList.toggle('error', !!isError);
     }
 
-    // Com FORM_ENDPOINT (ex.: Formspree): envia sem sair da página
-    data.append('_subject', t('mailSubject') + ' - ' + data.get('project_type'));
-    data.append('_replyto', data.get('email'));
-    submitButton.disabled = true;
-    setStatus(t('sending'));
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var data = new FormData(form);
 
-    fetch(FORM_ENDPOINT, {
-      method: 'POST',
-      body: data,
-      headers: { 'Accept': 'application/json' }
-    })
-      .then(function (response) {
-        if (!response.ok) throw new Error('HTTP ' + response.status);
-        form.reset();
-        setStatus(t('sent'));
+      // Texto visível da opção escolhida num select (em vez do valor interno)
+      function optionLabel(name) {
+        var field = form.elements[name];
+        if (!field || !field.options || field.selectedIndex < 0) return data.get(name) || '';
+        return field.options[field.selectedIndex].text.trim();
+      }
+
+      // Sem FORM_ENDPOINT: abre o e-mail do visitante com tudo preenchido
+      if (!FORM_ENDPOINT) {
+        var subject = t('mailSubject') + ' - ' + optionLabel('project_type') + ' (' + data.get('name') + ')';
+        var sizeLabel = form.querySelector('label[for="contact-size"]');
+        var sizeLine = data.get('company_size')
+          ? (sizeLabel ? sizeLabel.textContent.trim() : 'Company size') + ': ' + optionLabel('company_size') + '\n'
+          : '';
+        var text =
+          t('mailName') + ': ' + data.get('name') + '\n' +
+          t('mailEmail') + ': ' + data.get('email') + '\n' +
+          t('mailProject') + ': ' + optionLabel('project_type') + '\n' +
+          sizeLine +
+          t('mailBudget') + ': ' + data.get('budget') + '\n\n' +
+          data.get('message');
+        window.location.href = 'mailto:' + CONTACT_EMAIL +
+          '?subject=' + encodeURIComponent(subject) +
+          '&body=' + encodeURIComponent(text);
+        setStatus(t('mailOpened'));
+        return;
+      }
+
+      // Com FORM_ENDPOINT (ex.: Formspree): envia sem sair da página
+      data.append('_subject', t('mailSubject') + ' - ' + optionLabel('project_type'));
+      data.append('_replyto', data.get('email'));
+      submitButton.disabled = true;
+      setStatus(t('sending'));
+
+      fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
       })
-      .catch(function () {
-        setStatus(t('error', { email: CONTACT_EMAIL }), true);
-      })
-      .then(function () {
-        submitButton.disabled = false;
-      });
-  });
+        .then(function (response) {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          form.reset();
+          setStatus(t('sent'));
+        })
+        .catch(function () {
+          setStatus(t('error', { email: CONTACT_EMAIL }), true);
+        })
+        .then(function () {
+          submitButton.disabled = false;
+        });
+    });
+
+    // ?interest=crm-10-days preseleciona o tipo de projeto no formulário
+    var interest = new URLSearchParams(location.search).get('interest');
+    if (interest) {
+      var select = form.querySelector('select');
+      if (select) {
+        for (var i = 0; i < select.options.length; i++) {
+          if (select.options[i].value === interest) { select.value = interest; break; }
+        }
+      }
+    }
+  })();
 
 
   /* ---------- 8. Troca de idioma (EN/PT) ----------
