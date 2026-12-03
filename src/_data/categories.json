@@ -6,7 +6,7 @@
   "development":   { "en": "Development",       "pt": "Programação" },
   "front-end-dev": { "en": "Front-End",         "pt": "Front-End" },
   "back-end-dev":  { "en": "Back-End",          "pt": "Back-End" },
-  "mobile":        { "en": "Mobile Apps",       "pt": "Apps p Celular" },
+  "mobile":        { "en": "Mobile Apps",       "pt": "Apps p/ Celular" },
   "website":       { "en": "Website",           "pt": "Website" },
   "system":        { "en": "System",            "pt": "Sistema" },
   "intranet":      { "en": "Intranet",          "pt": "Intranet" },

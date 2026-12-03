@@ -1,5 +1,10 @@
 # English translation – items for owner review
 
+> **Status (03/12/2026): revisado.** Item 1 ficou "Business first, technology as means".
+> Item 4: frase do Ruy terminada ("empresa da qual é CEO."). Item 27: erros do português corrigidos
+> (e "Apps p Celular" → "Apps p/ Celular"). Demais itens mantidos como estão na coluna "EN chosen".
+
+
 Ordered by priority (high first). "PT" = Portuguese source, "EN" = what's on the site now.
 English strings live in `src/_data/i18n/en.json`, `src/_data/categories.json` and `src/projects|people/*.en.md`.
 
