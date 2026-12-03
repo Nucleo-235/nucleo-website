@@ -60,7 +60,7 @@ inteiro e troque nome, resumo (`summary`) e texto (`bio`).
 - `class="partner"` = sócio, `class="customer"` = cliente. A primeira pessoa tem
   também a classe `active` (é a que aparece primeiro).
 - Foto: salve em `site/assets/img/` (quadrada, ~200px, de preferência em preto e branco)
-  e use `<img src="assets/img/people-Nome.png" alt="Nome">` dentro de `.avatar`.
+  e use `<img src="assets/img/people/nome.png" alt="Nome">` dentro de `.avatar`.
   Sem foto, use `<span class="initials">AB</span>` com as iniciais.
 
 ### Formulário de contato (Formspree, plano gratuito)

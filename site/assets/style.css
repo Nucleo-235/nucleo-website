@@ -702,7 +702,8 @@ body.portfolio-open .back-to-top { display: none; }
   color: var(--black);
   font-size: 0.7em;
   text-transform: uppercase;
-  overflow-wrap: break-word;
+  white-space: nowrap;      /* não quebra "PROGRAMAÇÃO" no meio */
+  letter-spacing: -0.02em;
 }
 /* cor do ícone de cada categoria (a chave vem de CATEGORIES em projects.js) */
 #portfolio .category_design svg { fill: #004985; }
@@ -736,7 +737,7 @@ body.portfolio-open .back-to-top { display: none; }
   #portfolio .project-item .info { float: left; width: 70%; padding-right: 10px; }
   #portfolio .categories { float: right; width: 30%; padding-bottom: 0; }
   #portfolio .categories li { margin-bottom: 10px; }
-  #portfolio .categories span { margin-bottom: 5px; font-size: 10px; }
+  #portfolio .categories span { margin-bottom: 5px; font-size: 9px; }
   #portfolio .actions .move-to-previous,
   #portfolio .actions .move-to-next { background: none; }
   #portfolio .actions img { height: auto; }
