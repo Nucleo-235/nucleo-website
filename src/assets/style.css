@@ -140,6 +140,20 @@ body.portfolio-open #header .sub-menu-links { display: flex; }
 body.portfolio-open #header .open-menu { display: none; }
 #header .open-related-portfolio { display: none; }
 body.portfolio-open.viewing-project #header .open-related-portfolio { display: block; }
+/* botão de idioma (EN/PT): discreto, ao lado do ícone do menu */
+#header .lang-switch {
+  display: block;
+  padding: 4px 2px 0;
+  font-family: var(--font-title);
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: 2px;
+  color: var(--gray-light);
+  text-decoration: none;
+  opacity: 0.8;
+}
+#header .lang-switch:hover,
+#header .lang-switch:focus-visible { color: var(--yellow); opacity: 1; }
 
 
 /* ---------- 5. Menu ---------- */

@@ -1,0 +1,110 @@
+{
+  "_comentario": "TEXTOS EM PORTUGUÊS do site (página /pt/). O mesmo conjunto de chaves existe em en.json (inglês). Edite só o texto entre aspas do lado direito; não mude os nomes da esquerda. Cada bloco corresponde a uma parte da página; o bloco \"script\" tem os textos usados por src/assets/main.js (portfolio e formulário), onde {email} é trocado pelo e-mail de contato. Projetos e pessoas NÃO ficam aqui (veja src/projects/ e src/people/).",
+
+  "meta": {
+    "_comentario": "Idioma da página, endereço, título da aba e descrições para Google e compartilhamento.",
+    "htmlLang": "pt-BR",
+    "ogLocale": "pt_BR",
+    "url": "/pt/",
+    "title": "Nucleo - Creative Development",
+    "description": "Salesforce, sites, IA e sistemas. É assim como nos vemos: fabricantes de aplicativos, artistas, cientistas, aspirantes a guitarristas e bateristas, tecnólogos, antropólogos. Nós gostamos de dar um mergulho profundo em sua marca, nadar ao redor de seus números, repensar sua experiência ou até seu negócio do zero. Porque nosso pensamento é livre, mas preparado para enfrentar qualquer desafio.",
+    "shareDescription": "Salesforce, sites, IA e sistemas. É assim como nos vemos: fabricantes de aplicativos, artistas, cientistas, aspirantes a guitarristas e bateristas, tecnólogos, antropólogos."
+  },
+
+  "langSwitch": {
+    "_comentario": "Botão na barra superior que leva para a versão em INGLÊS (por isso o texto está em inglês).",
+    "to": "en",
+    "label": "EN",
+    "title": "English version"
+  },
+
+  "header": {
+    "home": "Início",
+    "portfolio": "Portfolio",
+    "allProjects": "Todos os projetos",
+    "closePortfolio": "Fechar portfolio",
+    "close": "Fechar",
+    "openMenu": "Abrir menu",
+    "menu": "Menu"
+  },
+
+  "menu": {
+    "ariaLabel": "Menu principal",
+    "close": "Fechar",
+    "home": "Home",
+    "portfolio": "Portfolio",
+    "about": "Quem Somos",
+    "contact": "Contato",
+    "facebook": "Facebook da Nucleo"
+  },
+
+  "main": {
+    "title": "Creative Development",
+    "subtitle": "Salesforce, sites, IA e sistemas",
+    "more": "Quem Somos"
+  },
+
+  "about": {
+    "title": "Negócio primeiro, tecnologia como meio",
+    "lead": "É assim como nos vemos:",
+    "text": "fabricantes de aplicativos, artistas, cientistas, aspirantes a guitarristas e bateristas, tecnólogos, antropólogos. Nós gostamos de dar um mergulho profundo em sua marca, nadar ao redor de seus números, repensar sua experiência ou até seu negócio do zero. Porque nosso pensamento é livre, mas preparado para enfrentar qualquer desafio."
+  },
+
+  "whatWeDo": {
+    "websitesTitle": "Websites",
+    "websitesText": "Criamos websites baseados em temas prontos ou com design personalizados, de acordo com cada cliente.",
+    "appsTitle": "Aplicativos",
+    "appsText": "Desenvolvemos idéias em aplicativos, sempre junto com você para melhores resultados.",
+    "systemsTitle": "Sistemas",
+    "systemsText": "Se precisa organizar seu negócio chegou no lugar certo. Fazemos sistemas de controle, intranets, painéis de administração. Fale com a gente.",
+    "seeOurWork": "Veja nosso trabalho",
+    "ourPortfolio": "Nosso Portfolio"
+  },
+
+  "people": {
+    "title": "Pessoas",
+    "next": "Próxima pessoa"
+  },
+
+  "contact": {
+    "_comentario": "projectTypes e budgets: uma opção por item da lista (apague ou acrescente itens entre aspas, separados por vírgula).",
+    "title": "Contato",
+    "name": "Seu Nome",
+    "email": "Seu E-mail",
+    "projectType": "Seu Projeto é um ...",
+    "projectTypes": ["Salesforce", "Agente de IA", "Automações", "Site", "App", "Dashboard", "Intranet", "Outro"],
+    "budget": "Quanto deseja investir?",
+    "budgets": ["Até US$ 1.000", "De US$ 1.000 a US$ 3.000", "De US$ 3.000 a US$ 6.000", "Acima de US$ 6.000"],
+    "message": "Sua Mensagem",
+    "submit": "Enviar"
+  },
+
+  "portfolio": {
+    "ariaLabel": "Portfolio",
+    "emptyTitle": "Em breve",
+    "emptyText": "Estamos organizando nosso portfolio. Enquanto isso,",
+    "emptyLink": "fale com a gente",
+    "emptyAfter": "!",
+    "previous": "Anterior",
+    "previousProject": "Projeto anterior",
+    "next": "Próximo",
+    "nextProject": "Próximo projeto"
+  },
+
+  "footer": {
+    "backToTop": "Voltar ao topo"
+  },
+
+  "script": {
+    "viewProject": "Ver projeto",
+    "mailSubject": "Contato pelo site",
+    "mailName": "Nome",
+    "mailEmail": "E-mail",
+    "mailProject": "Projeto",
+    "mailBudget": "Investimento",
+    "mailOpened": "Abrimos o seu programa de e-mail com a mensagem pronta. É só enviar!",
+    "sending": "Enviando...",
+    "sent": "Mensagem enviada! Obrigado, logo entraremos em contato.",
+    "error": "Não foi possível enviar agora. Tente de novo ou escreva para {email}."
+  }
+}

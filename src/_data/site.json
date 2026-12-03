@@ -1,9 +1,7 @@
 {
-  "_comentario": "Textos e contatos usados em vários lugares do site. Edite só o que está entre aspas do lado direito. formEndpoint: endereço do Formspree (vazio = o botão Enviar abre o e-mail do visitante).",
-  "title": "Nucleo - Creative Development",
-  "description": "Salesforce, sites, IA e sistemas. É assim como nos vemos: fabricantes de aplicativos, artistas, cientistas, aspirantes a guitarristas e bateristas, tecnólogos, antropólogos. Nós gostamos de dar um mergulho profundo em sua marca, nadar ao redor de seus números, repensar sua experiência ou até seu negócio do zero. Porque nosso pensamento é livre, mas preparado para enfrentar qualquer desafio.",
-  "shareDescription": "Salesforce, sites, IA e sistemas. É assim como nos vemos: fabricantes de aplicativos, artistas, cientistas, aspirantes a guitarristas e bateristas, tecnólogos, antropólogos.",
-  "shareImage": "assets/img/cover.png",
+  "_comentario": "Contatos e configurações usados em vários lugares do site (iguais nos dois idiomas). Edite só o que está entre aspas do lado direito. Título e descrições de cada idioma ficam em src/_data/i18n/en.json e pt.json (bloco \"meta\"). formEndpoint: endereço do Formspree (vazio = o botão Enviar abre o e-mail do visitante). url: domínio do site sem barra no fim (ex.: \"https://nucleo.house\"); quando preenchido, os links de idioma (hreflang) passam a usar o endereço completo, como o Google recomenda.",
+  "url": "",
+  "shareImage": "/assets/img/cover.png",
   "email": "contato@nucleo.house",
   "facebook": "http://facebook.com/nucleo235",
   "formEndpoint": "https://formspree.io/f/xkjbwgjd"

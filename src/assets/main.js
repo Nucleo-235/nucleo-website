@@ -8,8 +8,12 @@
    5. Pessoas (carrossel, uma pessoa por vez)
    6. Botão "voltar ao topo"
    7. Formulário de contato
-   Os projetos chegam em assets/projects.js (PROJECTS e CATEGORIES), gerado
+   8. Troca de idioma (EN/PT)
+   Os projetos chegam em assets/projects.<idioma>.js (PROJECTS e CATEGORIES), gerado
    automaticamente a partir de src/projects/*.md e src/_data/categories.json.
+   Os textos que este arquivo mostra (botão "Ver projeto", mensagens do formulário...)
+   chegam em I18N, escrito na própria página a partir do bloco "script" de
+   src/_data/i18n/en.json e pt.json. Não há textos fixos aqui.
    ========================================================= */
 
 /* ---------- 1. Configuração do formulário ----------
@@ -30,6 +34,16 @@ var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data
   var body = document.body;
   var projects = (typeof PROJECTS !== 'undefined' && PROJECTS) || [];
   var categories = (typeof CATEGORIES !== 'undefined' && CATEGORIES) || {};
+  var strings = (typeof I18N !== 'undefined' && I18N) || {};
+
+  // Texto no idioma da página: t('sent') ou t('error', { email: '...' })
+  function t(key, values) {
+    var text = strings[key] || key;
+    Object.keys(values || {}).forEach(function (name) {
+      text = text.split('{' + name + '}').join(values[name]);
+    });
+    return text;
+  }
 
   // Só deixa a página parada (sem rolar) enquanto o menu ou o portfolio estão abertos
   function updateScrollLock() {
@@ -142,7 +156,7 @@ var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data
     summary.innerHTML = project.summary || '';
     info.appendChild(summary);
     if (project.link) {
-      var link = el('a', 'project-link', 'Ver projeto');
+      var link = el('a', 'project-link', t('viewProject'));
       link.href = project.link;
       link.target = '_blank';
       link.rel = 'noopener';
@@ -373,25 +387,25 @@ var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data
 
     // Sem FORM_ENDPOINT: abre o e-mail do visitante com tudo preenchido
     if (!FORM_ENDPOINT) {
-      var subject = 'Contato pelo site - ' + data.get('project_type') + ' (' + data.get('name') + ')';
+      var subject = t('mailSubject') + ' - ' + data.get('project_type') + ' (' + data.get('name') + ')';
       var text =
-        'Nome: ' + data.get('name') + '\n' +
-        'E-mail: ' + data.get('email') + '\n' +
-        'Projeto: ' + data.get('project_type') + '\n' +
-        'Investimento: ' + data.get('budget') + '\n\n' +
+        t('mailName') + ': ' + data.get('name') + '\n' +
+        t('mailEmail') + ': ' + data.get('email') + '\n' +
+        t('mailProject') + ': ' + data.get('project_type') + '\n' +
+        t('mailBudget') + ': ' + data.get('budget') + '\n\n' +
         data.get('message');
       window.location.href = 'mailto:' + CONTACT_EMAIL +
         '?subject=' + encodeURIComponent(subject) +
         '&body=' + encodeURIComponent(text);
-      setStatus('Abrimos o seu programa de e-mail com a mensagem pronta. É só enviar!');
+      setStatus(t('mailOpened'));
       return;
     }
 
     // Com FORM_ENDPOINT (ex.: Formspree): envia sem sair da página
-    data.append('_subject', 'Contato pelo site - ' + data.get('project_type'));
+    data.append('_subject', t('mailSubject') + ' - ' + data.get('project_type'));
     data.append('_replyto', data.get('email'));
     submitButton.disabled = true;
-    setStatus('Enviando...');
+    setStatus(t('sending'));
 
     fetch(FORM_ENDPOINT, {
       method: 'POST',
@@ -401,13 +415,23 @@ var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data
       .then(function (response) {
         if (!response.ok) throw new Error('HTTP ' + response.status);
         form.reset();
-        setStatus('Mensagem enviada! Obrigado, logo entraremos em contato.');
+        setStatus(t('sent'));
       })
       .catch(function () {
-        setStatus('Não foi possível enviar agora. Tente de novo ou escreva para ' + CONTACT_EMAIL + '.', true);
+        setStatus(t('error', { email: CONTACT_EMAIL }), true);
       })
       .then(function () {
         submitButton.disabled = false;
       });
+  });
+
+
+  /* ---------- 8. Troca de idioma (EN/PT) ----------
+     Ao clicar no botão de idioma, leva junto o "#..." atual
+     (ex.: um projeto aberto continua aberto na outra língua). */
+  document.querySelectorAll('.lang-switch').forEach(function (link) {
+    link.addEventListener('click', function () {
+      link.href = link.getAttribute('href').split('#')[0] + location.hash;
+    });
   });
 })();

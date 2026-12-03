@@ -1,5 +1,4 @@
 {
-  "_comentario": "Configuração comum a todas as pessoas desta pasta (não precisa mexer). Cada pessoa é um arquivo .md aqui dentro; veja o README.",
-  "tags": "people",
+  "_comentario": "Configuração comum a todas as pessoas desta pasta (não precisa mexer). Cada pessoa é um arquivo .md aqui dentro (em português); a tradução em inglês, se houver, é o arquivo <nome>.en.md ao lado. Veja o README. A lista de pessoas é montada em eleventy.config.js.",
   "permalink": false
 }

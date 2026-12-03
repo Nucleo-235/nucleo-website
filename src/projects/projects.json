@@ -1,5 +1,4 @@
 {
-  "_comentario": "Configuração comum a todos os projetos desta pasta (não precisa mexer). Cada projeto é um arquivo .md aqui dentro; veja o README.",
-  "tags": "projects",
+  "_comentario": "Configuração comum a todos os projetos desta pasta (não precisa mexer). Cada projeto é um arquivo .md aqui dentro (em português); a tradução em inglês, se houver, é o arquivo <slug>.en.md ao lado. Veja o README. A lista de projetos é montada em eleventy.config.js.",
   "permalink": false
 }

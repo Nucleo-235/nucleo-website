@@ -10,9 +10,50 @@ export default function (eleventyConfig) {
   // O campo "categories" de cada projeto substitui (não mistura com) src/_data/categories.json
   eleventyConfig.setDataDeepMerge(false);
 
+  // Projetos e pessoas (src/projects/*.md e src/people/*.md).
+  // Os arquivos de tradução (ex.: fut-rank.en.md) ficam FORA dessas listas: eles só
+  // guardam o texto em inglês e são usados pelo filtro "localize" logo abaixo.
+  // Arquivos com "eleventyExcludeFromCollections: true" (pessoa oculta) também ficam fora.
+  const isTranslation = (item) => /\.[a-z]{2}\.md$/.test(item.inputPath);
+  for (const name of ["projects", "people"]) {
+    eleventyConfig.addCollection(name, (api) =>
+      api.getFilteredByGlob(`src/${name}/*.md`).filter((item) => !isTranslation(item))
+    );
+    eleventyConfig.addCollection(name + "Translations", (api) =>
+      api.getFilteredByGlob(`src/${name}/*.md`).filter(isTranslation)
+    );
+  }
+
+  // Texto de um projeto/pessoa no idioma da página.
+  // Português: o próprio arquivo .md. Outro idioma (ex.: "en"): os campos "name" e
+  // "summary" e o texto do arquivo <slug>.en.md, quando existirem; o que faltar
+  // (ou o arquivo inteiro) continua em português.
+  const TRANSLATABLE_FIELDS = ["name", "summary"];
+  eleventyConfig.addFilter("localize", (item, lang, translations) => {
+    const result = { slug: item.page.fileSlug, data: item.data, content: item.content };
+    if (!lang || lang === "pt") return result;
+    const path = item.page.inputPath.replace(/\.md$/, `.${lang}.md`);
+    const tr = (translations || []).find((t) => t.page.inputPath === path);
+    if (!tr) return result;
+    result.data = { ...item.data };
+    for (const key of TRANSLATABLE_FIELDS) {
+      if (tr.data[key]) result.data[key] = tr.data[key];
+    }
+    if (String(tr.content || "").trim()) result.content = tr.content;
+    return result;
+  });
+
+  // Caminho absoluto para imagens (assets/img/x.png -> /assets/img/x.png), para que
+  // funcionem tanto em / quanto em /pt/. Endereços completos (https://...) ficam iguais.
+  eleventyConfig.addFilter("abs", (path) => {
+    const p = String(path || "");
+    if (!p || /^([a-z]+:)?\/\//i.test(p) || p.startsWith("/")) return p;
+    return "/" + p;
+  });
+
   // Ordena projetos/pessoas pelo campo "order" do topo de cada arquivo .md
   eleventyConfig.addFilter("sortByOrder", (items) =>
-    [...items].sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0))
+    [...(items || [])].sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0))
   );
 
   // Iniciais do nome (ex.: "Lucas Cordeiro" -> "LC"), usadas quando a pessoa não tem foto

@@ -1,12 +1,14 @@
 {#
-  SEÇÃO QUEM SOMOS. Edite o título (<h2>) e o texto (<p>) abaixo.
+  SEÇÃO QUEM SOMOS.
+  Textos: bloco "about" de src/_data/i18n/en.json (inglês) e pt.json (português)
+  ("lead" é o começo em negrito, "text" é o resto do parágrafo).
   Para tirar a seção, apague a linha dela em src/index.njk e o link "Quem Somos" em menu.njk e main.njk.
 #}
     <section id="about">
       <div class="content">
-        <h2>Negócio primeiro, tecnologia como meio</h2>
+        <h2>{{ t.about.title }}</h2>
         <div class="text">
-          <p><strong>É assim como nos vemos:</strong> fabricantes de aplicativos, artistas, cientistas, aspirantes a guitarristas e bateristas, tecnólogos, antropólogos. Nós gostamos de dar um mergulho profundo em sua marca, nadar ao redor de seus números, repensar sua experiência ou até seu negócio do zero. Porque nosso pensamento é livre, mas preparado para enfrentar qualquer desafio.</p>
+          <p><strong>{{ t.about.lead }}</strong> {{ t.about.text }}</p>
         </div>
       </div>
     </section>

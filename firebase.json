@@ -1,13 +1,44 @@
 {
   "hosting": {
     "public": "_site",
-    "predeploy": ["npm run build"],
-    "ignore": ["**/.*"],
+    "predeploy": [
+      "npm run build"
+    ],
+    "ignore": [
+      "**/.*"
+    ],
     "cleanUrls": true,
     "headers": [
       {
         "source": "assets/**",
-        "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=604800"
+          }
+        ]
+      }
+    ],
+    "redirects": [
+      {
+        "source": "/pt-BR",
+        "destination": "/pt/",
+        "type": 301
+      },
+      {
+        "source": "/pt-BR/**",
+        "destination": "/pt/",
+        "type": 301
+      },
+      {
+        "source": "/en",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/es",
+        "destination": "/",
+        "type": 301
       }
     ]
   }

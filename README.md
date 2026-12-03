@@ -1,32 +1,39 @@
 # Nucleo - website
 
-Site de uma página só, gerado com [Eleventy (11ty)](https://www.11ty.dev/) a partir de
-arquivos pequenos e fáceis de editar. O Eleventy junta tudo e gera o site pronto na pasta
+Site de uma página só, em dois idiomas, gerado com [Eleventy (11ty)](https://www.11ty.dev/)
+a partir de arquivos pequenos e fáceis de editar. **O inglês é o idioma principal** (endereço
+`/`); o português fica em `/pt/` (veja "Traduções / Inglês" abaixo). O Eleventy junta tudo e gera o site pronto na pasta
 `_site/` (essa pasta não vai para o git; ela é gerada de novo a cada publicação).
 
 ## Mapa das pastas
 
 ```
 src/
-  index.njk               ← ordem das seções da página (uma linha por seção)
-  _data/site.json         ← textos e contatos usados em vários lugares (título, telefone,
-                            endereço, e-mail, Facebook, Formspree)
-  _data/categories.json   ← categorias dos projetos (chave → nome na tela)
-  _includes/layout.njk    ← <head> (título, descrição, imagem de compartilhamento) e scripts
+  index.njk               ← ordem das seções da página (uma linha por seção); gera / e /pt/
+  _data/i18n/en.json      ← TODOS os textos fixos do site em inglês (título da aba, seções,
+                            menu, formulário, mensagens do main.js)
+  _data/i18n/pt.json      ← os mesmos textos em português
+  _data/site.json         ← contatos e configurações iguais nos dois idiomas (e-mail,
+                            Facebook, Formspree, domínio)
+  _data/categories.json   ← categorias dos projetos (chave → nome na tela em en e pt)
+  _includes/layout.njk    ← <head> (título, descrição, links de idioma) e scripts
   _includes/header.njk    ← barra superior
   _includes/menu.njk      ← menu lateral
   _includes/footer.njk    ← rodapé ("voltar ao topo")
   _includes/sections/     ← uma seção por arquivo: main, about, what-we-do,
                             people, contact, portfolio
-  projects/<slug>.md      ← um arquivo por projeto do portfolio
-  people/<nome>.md        ← um arquivo por pessoa da seção "Pessoas"
+  projects/<slug>.md      ← um arquivo por projeto do portfolio (em português)
+  projects/<slug>.en.md   ← texto em inglês do projeto
+  people/<nome>.md        ← um arquivo por pessoa da seção "Pessoas" (em português)
+  people/<nome>.en.md     ← texto em inglês da pessoa
   assets/style.css        ← estilos (cores e fontes nas variáveis do topo)
   assets/main.js          ← menu, portfolio, carrossel de pessoas, formulário
   assets/img/             ← imagens (projects/, people/, ...)
   assets/fonts/           ← fontes (Raleway, Bebas Neue)
-  projects-data.njk       ← gera assets/projects.js a partir dos projetos (não precisa mexer)
+  projects-data.njk       ← gera assets/projects.en.js e projects.pt.js (não precisa mexer)
 eleventy.config.js        ← configuração do Eleventy (não precisa mexer)
-firebase.json             ← configuração do Firebase Hosting
+firebase.json             ← configuração do Firebase Hosting (inclui os redirecionamentos dos
+                            endereços antigos /pt-BR, /en e /es)
 ```
 
 Cada arquivo editável tem um comentário no topo explicando o que é e como editar.
@@ -35,11 +42,13 @@ Cada arquivo editável tem um comentário no topo explicando o que é e como edi
 
 ### Textos
 
-- Título da aba, descrição para o Google e para compartilhamento, telefone, endereço,
-  e-mail e Facebook: `src/_data/site.json`.
-- Textos de cada seção: o arquivo da seção em `src/_includes/sections/`
-  (ex.: "Quem Somos" em `about.njk`, "O que fazemos" em `what-we-do.njk`).
-- Itens do menu: `src/_includes/menu.njk`.
+- Todos os textos fixos (título da aba, descrição para o Google e para compartilhamento,
+  textos das seções, menu, formulário, opções das listas, mensagens de envio):
+  `src/_data/i18n/en.json` (inglês) e `src/_data/i18n/pt.json` (português). Cada bloco
+  tem o nome da parte da página (`about` = "Quem Somos", `whatWeDo` = "O que fazemos"...).
+  Ao mudar um texto, mude nos dois arquivos.
+- E-mail, Facebook e Formspree: `src/_data/site.json`.
+- Itens do menu (quais aparecem): `src/_includes/menu.njk`; o texto deles fica em `i18n/`.
 
 ### Projetos do portfolio
 
@@ -67,7 +76,8 @@ Segundo parágrafo, com [um link](https://exemplo.com) se quiser.
 - `order`: posição na grade (menor aparece antes). Os projetos atuais usam 10, 20, 30...;
   para encaixar um entre dois, use um número no meio (ex.: 25).
 - `categories`: chaves de `src/_data/categories.json` (para criar uma categoria nova,
-  adicione lá e dê uma cor a ela em `style.css`, procurando `category_`).
+  adicione lá com o nome em inglês e em português e dê uma cor a ela em `style.css`,
+  procurando `category_`).
 - `thumb`: miniatura da grade, ~800px de largura, mais ou menos 16:9 (ex.: 800x450).
 - `image`: imagem grande do detalhe, até 1600px de largura.
 - `link`: opcional; se existir, aparece o botão "Ver projeto". Apague a linha se não tiver.
@@ -76,11 +86,13 @@ Segundo parágrafo, com [um link](https://exemplo.com) se quiser.
 
 Coloque as imagens em `src/assets/img/projects/` (sugestão: `slug-thumb.jpg` e `slug.jpg`).
 
+Para o texto em inglês, crie também `<slug>.en.md` (veja "Traduções / Inglês").
+
 **Editar:** abra o arquivo do projeto e mude o que quiser.
-**Remover:** apague o arquivo `.md` (e, se quiser, as imagens dele).
+**Remover:** apague o arquivo `.md` e o `.en.md` (e, se quiser, as imagens dele).
 **Reordenar:** mude o `order` dos projetos.
 
-Sem nenhum projeto, o portfolio mostra a mensagem "Em breve".
+Sem nenhum projeto, o portfolio mostra a mensagem "Coming soon" / "Em breve".
 
 ### Pessoas
 
@@ -107,8 +119,11 @@ Texto sobre a pessoa. Link para um projeto do portfolio: [Fut Rank](#fut-rank).
 - Depois do segundo `---` vem o texto (pode ficar vazio). Links `[texto](#slug)` abrem o
   projeto no portfolio; links `https://...` abrem em outra aba.
 
-**Adicionar:** copie um arquivo, renomeie (ex.: `maria-silva.md`) e edite.
-**Remover:** apague o arquivo.
+**Adicionar:** copie um arquivo, renomeie (ex.: `maria-silva.md`) e edite. Para o inglês,
+crie também `maria-silva.en.md` (veja "Traduções / Inglês").
+**Remover:** apague o arquivo e o `.en.md`.
+**Ocultar sem apagar:** coloque `eleventyExcludeFromCollections: true` no topo do arquivo
+em português (como em `lucas-cordeiro.md`); a pessoa some nos dois idiomas.
 
 ### Seções da página
 
@@ -121,6 +136,37 @@ A ordem das seções está em `src/index.njk`, uma linha por seção:
 - **Reordenar:** mova a linha para cima ou para baixo.
 - **Remover:** apague a linha. Tire também o link para ela no menu (`src/_includes/menu.njk`)
   e em outros lugares que apontem para `#id-da-seção`.
+
+### Traduções / Inglês
+
+O site tem duas versões com o mesmo layout: **inglês em `/` (principal)** e português em
+`/pt/`. Não há redirecionamento automático pelo idioma do navegador; o botão `PT`/`EN` na
+barra superior troca de idioma (mantendo o projeto aberto, ex.: `/#fut-rank` → `/pt/#fut-rank`).
+
+- **Textos fixos** (seções, menu, formulário, título da aba, mensagens): em
+  `src/_data/i18n/en.json` e `pt.json`, com as mesmas chaves nos dois. As seções em
+  `src/_includes/sections/` são uma só para os dois idiomas: não escreva texto direto nelas.
+- **Categorias:** em `src/_data/categories.json`, cada chave tem `"en"` e `"pt"`.
+- **Projetos e pessoas:** o arquivo em português (`fut-rank.md`) é o principal: nome,
+  ordem, categorias, imagens, link, foto, tipo... ficam só nele. O inglês fica num arquivo
+  ao lado, com o mesmo nome terminando em `.en.md`, contendo **só o que muda**:
+
+  ```markdown
+  ---
+  name: Nome em inglês (só se for diferente; senão apague esta linha)
+  ---
+  Text in English. Links like [Fut Rank](#fut-rank) work the same way.
+  ```
+
+  Para pessoas, o campo traduzido é o `summary:` (a frase curta abaixo do nome).
+- **Se faltar** o arquivo `.en.md` (ou o texto/campo dentro dele), a versão em inglês mostra
+  o texto em português daquele projeto/pessoa, sem dar erro.
+- Os arquivos `.en.md` não viram projetos/pessoas novos; aparecem só como texto da versão em
+  inglês. Ocultar/remover é sempre no arquivo em português.
+- Imagens: use caminhos como `assets/img/...` (o site acerta para `/assets/img/...`
+  sozinho, para funcionar em `/` e `/pt/`).
+- Domínio: preencha `url` em `src/_data/site.json` (ex.: `"https://nucleo.house"`) para os
+  links de idioma do Google (hreflang) e a imagem de compartilhamento usarem o endereço completo.
 
 ### Cores e fontes
 

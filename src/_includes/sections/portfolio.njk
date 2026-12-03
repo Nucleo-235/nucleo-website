@@ -2,15 +2,16 @@
   PORTFOLIO (tela por cima da página).
   Os projetos NÃO ficam aqui: cada um é um arquivo em src/projects/ (veja o README).
   O script assets/main.js monta a grade (.projects) e o detalhe (.project-item).
+  Textos fixos: bloco "portfolio" de src/_data/i18n/<idioma>.json.
 #}
-  <section id="portfolio" aria-label="Portfolio" aria-hidden="true">
+  <section id="portfolio" aria-label="{{ t.portfolio.ariaLabel }}" aria-hidden="true">
     <div class="content">
       <!-- Grade de miniaturas -->
       <nav class="portfolio-grid">
         <ul class="projects"></ul>
         <p class="portfolio-empty" hidden>
-          <strong>Em breve</strong>
-          Estamos organizando nosso portfolio. Enquanto isso, <a href="#contact" class="close-portfolio-to">fale com a gente</a>!
+          <strong>{{ t.portfolio.emptyTitle }}</strong>
+          {{ t.portfolio.emptyText }} <a href="#contact" class="close-portfolio-to">{{ t.portfolio.emptyLink }}</a>{{ t.portfolio.emptyAfter }}
         </p>
       </nav>
 
@@ -19,8 +20,8 @@
         <div class="list-container">
           <div class="project-list"></div>
           <div class="actions">
-            <a class="move-to-previous" href="#" title="Anterior"><img src="assets/img/icon-previous.png" alt="Projeto anterior" width="30" height="59"></a>
-            <a class="move-to-next" href="#" title="Próximo"><img src="assets/img/icon-next.png" alt="Próximo projeto" width="30" height="59"></a>
+            <a class="move-to-previous" href="#" title="{{ t.portfolio.previous }}"><img src="/assets/img/icon-previous.png" alt="{{ t.portfolio.previousProject }}" width="30" height="59"></a>
+            <a class="move-to-next" href="#" title="{{ t.portfolio.next }}"><img src="/assets/img/icon-next.png" alt="{{ t.portfolio.nextProject }}" width="30" height="59"></a>
           </div>
         </div>
       </div>

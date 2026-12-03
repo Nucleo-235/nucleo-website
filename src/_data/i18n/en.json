@@ -1,0 +1,110 @@
+{
+  "_comentario": "TEXTOS EM INGLÊS do site (página principal, /). O mesmo conjunto de chaves existe em pt.json (português). Edite só o texto entre aspas do lado direito; não mude os nomes da esquerda. Cada bloco corresponde a uma parte da página; o bloco \"script\" tem os textos usados por src/assets/main.js (portfolio e formulário), onde {email} é trocado pelo e-mail de contato. Projetos e pessoas NÃO ficam aqui (veja os arquivos .en.md em src/projects/ e src/people/).",
+
+  "meta": {
+    "_comentario": "Idioma da página, endereço, título da aba e descrições para Google e compartilhamento.",
+    "htmlLang": "en",
+    "ogLocale": "en_US",
+    "url": "/",
+    "title": "Nucleo - Creative Development",
+    "description": "Salesforce, websites, AI and custom software. This is how we see ourselves: app makers, artists, scientists, aspiring guitarists and drummers, technologists, anthropologists. We love to take a deep dive into your brand, swim through your numbers, and rethink your experience, or even your whole business, from the ground up. Because our thinking runs free, but it's ready to take on any challenge.",
+    "shareDescription": "Salesforce, websites, AI and custom software. This is how we see ourselves: app makers, artists, scientists, aspiring guitarists and drummers, technologists, anthropologists."
+  },
+
+  "langSwitch": {
+    "_comentario": "Botão na barra superior que leva para a versão em PORTUGUÊS (por isso o texto está em português).",
+    "to": "pt",
+    "label": "PT",
+    "title": "Versão em português"
+  },
+
+  "header": {
+    "home": "Home",
+    "portfolio": "Portfolio",
+    "allProjects": "All projects",
+    "closePortfolio": "Close portfolio",
+    "close": "Close",
+    "openMenu": "Open menu",
+    "menu": "Menu"
+  },
+
+  "menu": {
+    "ariaLabel": "Main menu",
+    "close": "Close",
+    "home": "Home",
+    "portfolio": "Portfolio",
+    "about": "About Us",
+    "contact": "Contact",
+    "facebook": "Nucleo on Facebook"
+  },
+
+  "main": {
+    "title": "Creative Development",
+    "subtitle": "Salesforce, websites, AI and custom software",
+    "more": "About Us"
+  },
+
+  "about": {
+    "title": "Business first, technology as the means",
+    "lead": "This is how we see ourselves:",
+    "text": "app makers, artists, scientists, aspiring guitarists and drummers, technologists, anthropologists. We love to take a deep dive into your brand, swim through your numbers, and rethink your experience, or even your whole business, from the ground up. Because our thinking runs free, but it's ready to take on any challenge."
+  },
+
+  "whatWeDo": {
+    "websitesTitle": "Websites",
+    "websitesText": "We build websites on ready-made themes or with fully custom designs, tailored to each client.",
+    "appsTitle": "Apps",
+    "appsText": "We turn ideas into apps, working side by side with you for the best results.",
+    "systemsTitle": "Systems",
+    "systemsText": "If you need to get your business organized, you've come to the right place. We build management systems, intranets and admin dashboards. Let's talk.",
+    "seeOurWork": "See our work",
+    "ourPortfolio": "Our Portfolio"
+  },
+
+  "people": {
+    "title": "People",
+    "next": "Next person"
+  },
+
+  "contact": {
+    "_comentario": "projectTypes e budgets: uma opção por item da lista (apague ou acrescente itens entre aspas, separados por vírgula).",
+    "title": "Contact",
+    "name": "Your Name",
+    "email": "Your Email",
+    "projectType": "Your Project Is...",
+    "projectTypes": ["Salesforce", "AI Agent", "Automations", "Website", "App", "Dashboard", "Intranet", "Other"],
+    "budget": "What's your budget?",
+    "budgets": ["Up to US$1,000", "US$1,000–3,000", "US$3,000–6,000", "Over US$6,000"],
+    "message": "Your Message",
+    "submit": "Send"
+  },
+
+  "portfolio": {
+    "ariaLabel": "Portfolio",
+    "emptyTitle": "Coming soon",
+    "emptyText": "We're putting our portfolio together. In the meantime,",
+    "emptyLink": "get in touch",
+    "emptyAfter": "!",
+    "previous": "Previous",
+    "previousProject": "Previous project",
+    "next": "Next",
+    "nextProject": "Next project"
+  },
+
+  "footer": {
+    "backToTop": "Back to top"
+  },
+
+  "script": {
+    "viewProject": "View project",
+    "mailSubject": "Website inquiry",
+    "mailName": "Name",
+    "mailEmail": "Email",
+    "mailProject": "Project",
+    "mailBudget": "Budget",
+    "mailOpened": "We've opened your email app with the message ready to go. Just hit send!",
+    "sending": "Sending...",
+    "sent": "Message sent! Thanks, we'll be in touch soon.",
+    "error": "We couldn't send your message right now. Please try again or email us at {email}."
+  }
+}
