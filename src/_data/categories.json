@@ -1,0 +1,14 @@
+{
+  "_comentario": "Categorias dos projetos: chave (usada em 'categories' nos arquivos de src/projects/) -> nome que aparece na tela. A cor de cada ícone fica em src/assets/style.css (procure 'category_').",
+  "design": "Design",
+  "ux": "Usabilidade",
+  "content": "Conteúdo",
+  "development": "Programação",
+  "front-end-dev": "Front-End",
+  "back-end-dev": "Back-End",
+  "mobile": "Apps p Celular",
+  "website": "Website",
+  "system": "Sistema",
+  "intranet": "Intranet",
+  "template": "Tema Pronto"
+}

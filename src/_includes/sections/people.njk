@@ -1,0 +1,29 @@
+{#
+  SEÇÃO PESSOAS (carrossel: mostra uma pessoa por vez).
+  As pessoas NÃO ficam aqui: cada uma é um arquivo em src/people/ (veja o README).
+  A ordem segue o campo "order" de cada arquivo; a primeira aparece primeiro.
+  Sem foto, mostra as iniciais do nome.
+#}
+    <section id="people">
+      <div class="content">
+        <h2>Pessoas</h2>
+        <ul class="people-list">
+{% for person in collections.people | sortByOrder %}
+          <li class="{{ person.data.type }}{% if loop.first %} active{% endif %}">
+            <div class="main">
+              <strong>{{ person.data.name }}</strong>
+              <div class="avatar">{% if person.data.photo %}<img src="{{ person.data.photo }}" alt="{{ person.data.name }}" width="245" height="245" loading="lazy">{% else %}<span class="initials">{{ person.data.name | initials }}</span>{% endif %}</div>
+            </div>
+            <div class="details">
+              <span class="summary">{{ person.data.summary }}</span>
+              <div class="bio">{{ person.content | trim | safe }}</div>
+            </div>
+          </li>
+{% endfor %}
+        </ul>
+
+        <button type="button" class="goto-next" title="Próxima pessoa">
+          <img src="assets/img/icon-next.png" alt="Próxima pessoa" width="30" height="59">
+        </button>
+      </div>
+    </section>

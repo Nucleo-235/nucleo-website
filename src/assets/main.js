@@ -8,16 +8,19 @@
    5. Pessoas (carrossel, uma pessoa por vez)
    6. Botão "voltar ao topo"
    7. Formulário de contato
-   Os projetos ficam em assets/projects.js (PROJECTS e CATEGORIES).
+   Os projetos chegam em assets/projects.js (PROJECTS e CATEGORIES), gerado
+   automaticamente a partir de src/projects/*.md e src/_data/categories.json.
    ========================================================= */
 
 /* ---------- 1. Configuração do formulário ----------
-   Cole aqui o endereço do seu formulário no Formspree, por exemplo:
-     var FORM_ENDPOINT = 'https://formspree.io/f/xxxxxxxx';
-   Deixando vazio (''), o botão "Enviar" abre o programa de e-mail
+   O endereço do Formspree (formEndpoint) e o e-mail de contato (email)
+   ficam em src/_data/site.json e chegam aqui pelo próprio formulário
+   (atributos data-endpoint e data-email). Não precisa editar este arquivo.
+   Com formEndpoint vazio (""), o botão "Enviar" abre o programa de e-mail
    do visitante com a mensagem pronta para CONTACT_EMAIL. */
-var FORM_ENDPOINT = '';
-var CONTACT_EMAIL = 'contato@nucleo.house';
+var contactFormElement = document.getElementById('contact-form');
+var FORM_ENDPOINT = (contactFormElement && contactFormElement.getAttribute('data-endpoint')) || '';
+var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data-email')) || 'contato@nucleo.house';
 
 
 (function () {

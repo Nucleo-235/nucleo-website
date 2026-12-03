@@ -1,0 +1,17 @@
+{
+  "_comentario": "Textos e contatos usados em vários lugares do site. Edite só o que está entre aspas do lado direito. formEndpoint: endereço do Formspree (vazio = o botão Enviar abre o e-mail do visitante).",
+  "title": "Nucleo - Creative Development",
+  "description": "Apps, sites, chatbots, blockchain e sistemas. É assim como nos vemos: fabricantes de aplicativos, artistas, cientistas, aspirantes a guitarristas e bateristas, tecnólogos, antropólogos. Nós gostamos de dar um mergulho profundo em sua marca, nadar ao redor de seus números, repensar sua experiência ou até seu negócio do zero. Porque nosso pensamento é livre, mas preparado para enfrentar qualquer desafio.",
+  "shareDescription": "Apps, sites, chatbots, blockchain e sistemas. É assim como nos vemos: fabricantes de aplicativos, artistas, cientistas, aspirantes a guitarristas e bateristas, tecnólogos, antropólogos.",
+  "shareImage": "assets/img/cover.png",
+  "email": "contato@nucleo.house",
+  "phone": "+55 11 3042-2354",
+  "address": [
+    "Rua Tutóia, 235 - CJ 54",
+    "CEP: 04007-000",
+    "São Paulo",
+    "Brasil"
+  ],
+  "facebook": "http://facebook.com/nucleo235",
+  "formEndpoint": ""
+}

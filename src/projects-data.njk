@@ -1,0 +1,20 @@
+---
+permalink: assets/projects.js
+eleventyExcludeFromCollections: true
+---
+{#
+  GERA assets/projects.js (lista de projetos usada pelo portfolio).
+  Não edite: os projetos ficam em src/projects/*.md e as categorias em src/_data/categories.json.
+#}
+/* Arquivo gerado automaticamente a partir de src/projects/ e src/_data/categories.json. Não edite aqui. */
+var PROJECTS = [
+{%- for p in collections.projects | sortByOrder %}
+  {{ { slug: p.page.fileSlug, name: p.data.name, summary: (p.content | trim), categories: p.data.categories, thumb: p.data.thumb, image: p.data.image, link: p.data.link } | dump | safe }}{% if not loop.last %},{% endif %}
+{%- endfor %}
+];
+
+var CATEGORIES = {
+{%- for key, label in categories %}{% if key[0] != "_" %}
+  {{ key | dump | safe }}: {{ label | dump | safe }},
+{%- endif %}{% endfor %}
+};

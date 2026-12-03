@@ -1,6 +1,7 @@
 {
   "hosting": {
-    "public": "site",
+    "public": "_site",
+    "predeploy": ["npm run build"],
     "ignore": ["**/.*"],
     "cleanUrls": true,
     "headers": [

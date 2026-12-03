@@ -705,7 +705,7 @@ body.portfolio-open .back-to-top { display: none; }
   white-space: nowrap;      /* não quebra "PROGRAMAÇÃO" no meio */
   letter-spacing: -0.02em;
 }
-/* cor do ícone de cada categoria (a chave vem de CATEGORIES em projects.js) */
+/* cor do ícone de cada categoria (a chave vem de src/_data/categories.json) */
 #portfolio .category_design svg { fill: #004985; }
 #portfolio .category_ux svg { fill: #fca103; }
 #portfolio .category_content svg { fill: #6ac2e6; }

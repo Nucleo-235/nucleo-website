@@ -1,0 +1,13 @@
+{
+  "name": "nucleo-website",
+  "private": true,
+  "description": "Site da Nucleo, gerado com Eleventy (11ty)",
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8"
+  }
+}

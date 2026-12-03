@@ -1,81 +1,144 @@
 # Nucleo - website
 
-Site estático em HTML + CSS + um pouco de JavaScript puro. Não precisa de build, banco de dados ou Node.
+Site de uma página só, gerado com [Eleventy (11ty)](https://www.11ty.dev/) a partir de
+arquivos pequenos e fáceis de editar. O Eleventy junta tudo e gera o site pronto na pasta
+`_site/` (essa pasta não vai para o git; ela é gerada de novo a cada publicação).
+
+## Mapa das pastas
 
 ```
-site/
-  index.html            ← todo o conteúdo (textos, seções, menu, pessoas, contato)
-  assets/style.css      ← estilos, separados por seção (cores e fontes nas variáveis do topo)
-  assets/main.js        ← menu, portfolio, carrossel de pessoas, formulário
-  assets/projects.js    ← lista de projetos do portfolio
-  assets/img/           ← imagens
-  assets/fonts/         ← fontes (Raleway, Bebas Neue)
-firebase.json           ← configuração do Firebase Hosting
+src/
+  index.njk               ← ordem das seções da página (uma linha por seção)
+  _data/site.json         ← textos e contatos usados em vários lugares (título, telefone,
+                            endereço, e-mail, Facebook, Formspree)
+  _data/categories.json   ← categorias dos projetos (chave → nome na tela)
+  _includes/layout.njk    ← <head> (título, descrição, imagem de compartilhamento) e scripts
+  _includes/header.njk    ← barra superior
+  _includes/menu.njk      ← menu lateral
+  _includes/footer.njk    ← rodapé ("voltar ao topo")
+  _includes/sections/     ← uma seção por arquivo: main, about, what-we-do,
+                            people, contact, portfolio
+  projects/<slug>.md      ← um arquivo por projeto do portfolio
+  people/<nome>.md        ← um arquivo por pessoa da seção "Pessoas"
+  assets/style.css        ← estilos (cores e fontes nas variáveis do topo)
+  assets/main.js          ← menu, portfolio, carrossel de pessoas, formulário
+  assets/img/             ← imagens (projects/, people/, ...)
+  assets/fonts/           ← fontes (Raleway, Bebas Neue)
+  projects-data.njk       ← gera assets/projects.js a partir dos projetos (não precisa mexer)
+eleventy.config.js        ← configuração do Eleventy (não precisa mexer)
+firebase.json             ← configuração do Firebase Hosting
 ```
+
+Cada arquivo editável tem um comentário no topo explicando o que é e como editar.
 
 ## Editar
 
 ### Textos
 
-Todos os textos estão em `site/index.html`, separados por comentários
-(`PRINCIPAL`, `QUEM SOMOS`, `O QUE FAZEMOS`, `PESSOAS`, `CONTATO`...).
-Também atualize o `<title>` e as `<meta>` de descrição no topo, se mudar o texto principal.
+- Título da aba, descrição para o Google e para compartilhamento, telefone, endereço,
+  e-mail e Facebook: `src/_data/site.json`.
+- Textos de cada seção: o arquivo da seção em `src/_includes/sections/`
+  (ex.: "Quem Somos" em `about.njk`, "O que fazemos" em `what-we-do.njk`).
+- Itens do menu: `src/_includes/menu.njk`.
 
-Cores e fontes: variáveis em `:root` no topo de `site/assets/style.css`.
+### Projetos do portfolio
 
-### Adicionar um projeto ao portfolio
+Cada projeto é um arquivo em `src/projects/`. O nome do arquivo (sem `.md`) é o *slug*:
+vira o link do projeto (`fut-rank.md` → `#fut-rank`). Use só letras minúsculas sem acento,
+números e hífens.
 
-1. Coloque as imagens em `site/assets/img/projects/` (crie a pasta):
-   uma miniatura 2:1 (ex.: 800x400) e uma imagem grande (~1080px de largura).
-2. Em `site/assets/projects.js`, copie o exemplo comentado para dentro de `PROJECTS`,
-   tire as `//` e preencha:
+**Adicionar:** copie um arquivo existente, renomeie e edite:
 
-```js
-var PROJECTS = [
-  {
-    slug: 'fut-rank',                 // vira o link: index.html#fut-rank
-    name: 'Fut Rank',
-    summary: '<p>Texto do projeto.</p>', // pode ter HTML
-    categories: ['design', 'mobile'],  // chaves de CATEGORIES
-    thumb: 'assets/img/projects/fut-rank-thumb.jpg',
-    image: 'assets/img/projects/fut-rank.jpg',
-    link: 'https://exemplo.com'        // opcional
-  },
-];
+```markdown
+---
+name: Fut Rank
+order: 120
+categories: [development, front-end-dev, website]
+thumb: assets/img/projects/fut-rank-thumb.jpg
+image: assets/img/projects/fut-rank.jpg
+link: https://exemplo.com
+---
+Primeiro parágrafo da descrição.
+
+Segundo parágrafo, com [um link](https://exemplo.com) se quiser.
 ```
 
-Separe os projetos com vírgula; a ordem da lista é a ordem na tela. As categorias
-possíveis estão em `CATEGORIES`, no mesmo arquivo. Com a lista vazia, o portfolio
-mostra "Em breve".
+- `name`: nome do projeto.
+- `order`: posição na grade (menor aparece antes). Os projetos atuais usam 10, 20, 30...;
+  para encaixar um entre dois, use um número no meio (ex.: 25).
+- `categories`: chaves de `src/_data/categories.json` (para criar uma categoria nova,
+  adicione lá e dê uma cor a ela em `style.css`, procurando `category_`).
+- `thumb`: miniatura da grade, ~800px de largura, mais ou menos 16:9 (ex.: 800x450).
+- `image`: imagem grande do detalhe, até 1600px de largura.
+- `link`: opcional; se existir, aparece o botão "Ver projeto". Apague a linha se não tiver.
+- Depois do segundo `---` vem a descrição, em Markdown: parágrafos separados por uma linha
+  em branco, `**negrito**`, `[texto](https://endereço)`.
 
-Os depoimentos da seção Pessoas já apontam para `#fut-rank`, `#powerburst`,
-`#papo-reto`, `#gauss` e `#ofcdesk-connect-website`: usando esses slugs, os links
-passam a abrir o projeto direto.
+Coloque as imagens em `src/assets/img/projects/` (sugestão: `slug-thumb.jpg` e `slug.jpg`).
 
-### Adicionar uma pessoa / depoimento
+**Editar:** abra o arquivo do projeto e mude o que quiser.
+**Remover:** apague o arquivo `.md` (e, se quiser, as imagens dele).
+**Reordenar:** mude o `order` dos projetos.
 
-Em `site/index.html`, seção `PESSOAS`, copie um bloco `<li class="customer">…</li>`
-inteiro e troque nome, resumo (`summary`) e texto (`bio`).
+Sem nenhum projeto, o portfolio mostra a mensagem "Em breve".
 
-- `class="partner"` = sócio, `class="customer"` = cliente. A primeira pessoa tem
-  também a classe `active` (é a que aparece primeiro).
-- Foto: salve em `site/assets/img/` (quadrada, ~200px, de preferência em preto e branco)
-  e use `<img src="assets/img/people/nome.png" alt="Nome">` dentro de `.avatar`.
-  Sem foto, use `<span class="initials">AB</span>` com as iniciais.
+### Pessoas
+
+Cada pessoa é um arquivo em `src/people/`:
+
+```markdown
+---
+name: Bruno Bertozzo
+type: customer
+order: 50
+summary: Arquiteto, "cientista" de futebol, jogador, amigo, cliente
+photo: assets/img/people/bruno-bertozzo.png
+---
+Texto sobre a pessoa. Link para um projeto do portfolio: [Fut Rank](#fut-rank).
+```
+
+- `type`: `partner` (sócio) ou `customer` (cliente).
+- `order`: posição no carrossel (menor aparece antes; a primeira é a que aparece ao abrir).
+  Hoje os sócios vêm primeiro (10, 20) e depois os clientes (30, 40...).
+- `summary`: frase curta abaixo do nome. Se tiver `:` ou começar com aspas, coloque o texto
+  todo entre aspas simples: `summary: '"Hacker de vida", gamer'`.
+- `photo`: foto quadrada (~250px, de preferência em preto e branco) em
+  `src/assets/img/people/`. Deixe vazio (`photo:`) para mostrar as iniciais do nome.
+- Depois do segundo `---` vem o texto (pode ficar vazio). Links `[texto](#slug)` abrem o
+  projeto no portfolio; links `https://...` abrem em outra aba.
+
+**Adicionar:** copie um arquivo, renomeie (ex.: `maria-silva.md`) e edite.
+**Remover:** apague o arquivo.
+
+### Seções da página
+
+A ordem das seções está em `src/index.njk`, uma linha por seção:
+
+```
+{% include "sections/about.njk" %}
+```
+
+- **Reordenar:** mova a linha para cima ou para baixo.
+- **Remover:** apague a linha. Tire também o link para ela no menu (`src/_includes/menu.njk`)
+  e em outros lugares que apontem para `#id-da-seção`.
+
+### Cores e fontes
+
+Variáveis em `:root`, no topo de `src/assets/style.css` (ex.: `--bg-header`, `--blue-greenish`).
 
 ### Formulário de contato (Formspree, plano gratuito)
 
 Sem configurar nada, o botão "Enviar" abre o programa de e-mail do visitante com a
-mensagem pronta para `contato@nucleo.house`. Para receber as mensagens direto no
+mensagem pronta para o `email` de `site.json`. Para receber as mensagens direto no
 e-mail, sem o visitante sair do site:
 
 1. Crie uma conta em https://formspree.io (o plano gratuito basta: 50 envios/mês).
 2. Crie um formulário ("New form") com o e-mail que vai receber as mensagens.
 3. Copie o endereço do formulário (algo como `https://formspree.io/f/abcdwxyz`).
-4. No topo de `site/assets/main.js`, cole em `FORM_ENDPOINT`:
+4. Em `src/_data/site.json`, cole em `formEndpoint`:
 
-```js
-var FORM_ENDPOINT = 'https://formspree.io/f/abcdwxyz';
+```json
+"formEndpoint": "https://formspree.io/f/abcdwxyz"
 ```
 
 5. Publique o site e faça um envio de teste (o Formspree pede para confirmar o
@@ -83,10 +146,26 @@ var FORM_ENDPOINT = 'https://formspree.io/f/abcdwxyz';
 
 ## Ver localmente
 
-Abra `site/index.html` direto no navegador, ou sirva a pasta:
+Precisa do [Node.js](https://nodejs.org/) (versão 18 ou mais nova). Só na primeira vez,
+na pasta do projeto:
 
 ```bash
-npx serve site
+npm install
+```
+
+Depois, para ver o site:
+
+```bash
+npm start
+```
+
+Abra http://localhost:8080. A página se atualiza sozinha quando você salva um arquivo.
+Para parar, aperte `Ctrl+C` no terminal.
+
+Para só gerar a pasta `_site/` (sem abrir o servidor):
+
+```bash
+npm run build
 ```
 
 ## Publicar no Firebase Hosting (plano gratuito "Spark")
@@ -107,7 +186,7 @@ firebase use --add
 
 (Escolha ou crie um projeto em https://console.firebase.google.com.)
 
-Para publicar:
+Para publicar (o site é gerado automaticamente antes de enviar):
 
 ```bash
 firebase deploy --only hosting

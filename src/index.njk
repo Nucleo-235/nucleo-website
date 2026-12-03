@@ -1,0 +1,23 @@
+---
+layout: layout.njk
+---
+{#
+  PÁGINA INICIAL: só a ordem das partes do site.
+  Cada linha "include" puxa um arquivo de src/_includes/.
+  - Mudar a ordem das seções: mova a linha para cima/baixo.
+  - Tirar uma seção: apague a linha (lembre de tirar o link dela em menu.njk).
+  Os textos de cada seção ficam no arquivo indicado na linha.
+#}
+{% include "header.njk" %}
+{% include "menu.njk" %}
+
+  <main>
+{% include "sections/main.njk" %}
+{% include "sections/about.njk" %}
+{% include "sections/what-we-do.njk" %}
+{% include "sections/people.njk" %}
+{% include "sections/contact.njk" %}
+  </main>
+
+{% include "sections/portfolio.njk" %}
+{% include "footer.njk" %}

@@ -1,0 +1,33 @@
+{#
+  MOLDURA DA PÁGINA: <head> (título, descrição, imagem de compartilhamento) e scripts.
+  Os textos vêm de src/_data/site.json; normalmente não precisa mexer aqui.
+#}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+
+  <!-- Open Graph (Facebook, WhatsApp, LinkedIn...).
+       Dica: quando o domínio estiver definido, troque shareImage em site.json por um
+       endereço completo, ex.: https://seudominio.com/assets/img/cover.png -->
+  <meta property="og:title" content="{{ site.title }}">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="{{ site.shareImage }}">
+  <meta property="og:description" content="{{ site.shareDescription }}">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="assets/style.css">
+  <!-- projects.js = lista de projetos do portfolio (gerada de src/projects/); main.js = comportamento da página -->
+  <script src="assets/projects.js" defer></script>
+  <script src="assets/main.js" defer></script>
+</head>
+<body>
+
+{{ content | safe }}
+
+</body>
+</html>
