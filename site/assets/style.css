@@ -1,0 +1,95 @@
+/* =========================================================
+   Nucleo - estilos do site
+   Para mudar cores/fontes, edite as variáveis abaixo.
+   ========================================================= */
+
+@font-face { font-family: 'Raleway'; src: url('fonts/Raleway-ExtraLight.woff2') format('woff2'); font-weight: 200; font-display: swap; }
+@font-face { font-family: 'Raleway'; src: url('fonts/Raleway.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Raleway'; src: url('fonts/Raleway-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Raleway'; src: url('fonts/Raleway-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Bebas Neue'; src: url('fonts/BebasNeue.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+
+:root {
+  --black: #000;
+  --gray-light: #d1cfcd;
+  --blue-greenish: #00a19c;
+  --side-margin: 75px;
+  --header-height: 61px;
+  --font-body: 'Raleway', 'Helvetica Neue', Roboto, 'Segoe UI', sans-serif;
+  --font-title: 'Bebas Neue', 'Helvetica Neue', Roboto, 'Segoe UI', sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-height); }
+body { margin: 0; font-family: var(--font-body); color: var(--black); background: #fff; line-height: 1.5; }
+img { max-width: 100%; height: auto; }
+a { color: var(--blue-greenish); }
+
+/* ---------- Barra superior ---------- */
+header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+  height: var(--header-height);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--side-margin);
+  background: url('img/bg-bar-header.png') center / cover;
+}
+header .logo img { display: block; }
+.open-menu { background: none; border: 0; padding: 0; cursor: pointer; }
+.open-menu img { display: block; }
+
+/* ---------- Menu ---------- */
+nav {
+  display: none;
+  position: fixed; top: var(--header-height); right: 0; z-index: 9;
+  min-width: 240px; padding: 20px 30px;
+  background: rgba(0, 0, 0, .9);
+}
+nav.open { display: block; }
+nav ul { list-style: none; margin: 0; padding: 0; }
+nav ul + ul { margin-top: 15px; padding-top: 15px; border-top: 1px solid #444; }
+nav a { display: block; padding: 6px 0; color: #fff; text-decoration: none; text-transform: uppercase; font-family: var(--font-title); font-size: 22px; letter-spacing: 1px; }
+nav a:hover { color: var(--blue-greenish); }
+
+/* ---------- Seções ---------- */
+section { margin: 50px var(--side-margin) 0; }
+
+/* Principal */
+#main {
+  margin-top: var(--header-height);
+  background: url('img/pattern-nucleo-header.png') repeat-x 0 10px / auto 294px;
+}
+#main .content {
+  max-width: 720px; margin: auto; padding-top: 310px;
+  display: flex; align-items: flex-start;
+}
+#main h1 { width: 50%; margin: 0; }
+#main .text { width: 50%; padding-left: 30px; }
+#main h2 { margin: 50px 0 0; font-weight: 700; }
+#main h3 { margin: 10px 0; color: var(--blue-greenish); font-weight: 400; }
+#main .more {
+  display: inline-block; margin: 40px 0 50px;
+  padding: 0 40px 10px;
+  border: 3px solid var(--gray-light); border-top: none;
+  color: var(--black); text-decoration: none; text-transform: uppercase;
+  font-size: 20px; line-height: 20px;
+}
+#main .more:hover { border-color: var(--blue-greenish); }
+
+/* Quem Somos */
+#about { max-width: 900px; margin-left: auto; margin-right: auto; padding: 0 var(--side-margin); }
+#about h2 { font-family: var(--font-title); font-weight: 400; font-size: 42px; margin: 0; letter-spacing: 1px; }
+#about h3 { color: var(--blue-greenish); font-weight: 400; margin-top: 0; }
+#about p { font-size: 18px; }
+
+footer { margin-top: 60px; padding: 20px var(--side-margin); color: #888; font-size: 14px; text-align: center; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 767px) {
+  :root { --side-margin: 16px; }
+  #main { background-size: auto 180px; }
+  #main .content { flex-direction: column; align-items: center; padding-top: 200px; text-align: center; }
+  #main h1 { width: 80%; }
+  #main .text { width: 100%; padding-left: 0; }
+  #main h2 { margin-top: 25px; }
+  nav { left: 0; }
+}

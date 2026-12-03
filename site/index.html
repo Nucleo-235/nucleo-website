@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nucleo - Creative Development</title>
+  <meta name="description" content="Nucleo - Creative Development. IoT, sites, apps, sistemas.">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <!-- ===== Barra superior ===== -->
+  <header>
+    <a class="logo" href="#main"><img src="assets/img/logo-header.png" alt="Nucleo" width="34" height="34"></a>
+    <button class="open-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+      <img src="assets/img/icon-menu.png" alt="" width="33" height="35">
+    </button>
+  </header>
+
+  <!-- ===== Menu (abre pelo ícone na barra) ===== -->
+  <nav id="menu">
+    <ul>
+      <li><a href="#main">Home</a></li>
+      <li><a href="#about">Quem Somos</a></li>
+      <!-- Para adicionar seções novas (Trabalho, Contato, Nucleo Lab...),
+           crie a <section id="..."> abaixo e um link aqui. -->
+    </ul>
+    <ul class="social">
+      <li><a href="http://facebook.com/nucleo235" target="_blank" rel="noopener">Facebook</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- ===== Seção principal ===== -->
+    <section id="main">
+      <div class="content">
+        <h1><img src="assets/img/logo-main.png" alt="Nucleo" width="360" height="105"></h1>
+        <div class="text">
+          <h2>Creative Development</h2>
+          <h3>IoT, sites, apps, sistemas</h3>
+          <a class="more" href="#about">Quem Somos</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Quem Somos ===== -->
+    <section id="about">
+      <h2>Quem Somos</h2>
+      <h3>Empresa Livre de Tecnologia</h3>
+      <p>
+        <strong>É assim como nos vemos:</strong><br>
+        fabricantes de aplicativos, artistas, cientistas, aspirantes a guitarristas e bateristas,
+        tecnólogos, antropólogos. Nós gostamos de dar um mergulho profundo em sua marca, nadar ao
+        redor de seus números, repensar sua experiência ou até seu negócio do zero. Porque nosso
+        pensamento é livre, mas preparado para enfrentar qualquer desafio.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© Nucleo</p>
+  </footer>
+
+  <script>
+    // Abre/fecha o menu
+    const btn = document.querySelector('.open-menu');
+    const menu = document.getElementById('menu');
+    btn.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+    menu.addEventListener('click', e => {
+      if (e.target.tagName === 'A') { menu.classList.remove('open'); btn.setAttribute('aria-expanded', false); }
+    });
+  </script>
+</body>
+</html>
