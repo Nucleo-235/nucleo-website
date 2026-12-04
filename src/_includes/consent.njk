@@ -1,0 +1,65 @@
+{#
+  BANNER DE CONSENTIMENTO (LGPD) do Google Analytics.
+  Só é renderizado se site.gaMeasurementId estiver preenchido. As funções
+  nucleoConsent / nucleoLoadGA ficam em head.njk. Qualquer elemento com
+  [data-consent-open] (ex.: "Cookie settings" no rodapé) reabre o banner.
+#}
+{%- if site.gaMeasurementId %}
+{%- set consentText = 'Usamos o Google Analytics para entender como o site é usado. Ele só é ativado com a sua permissão.' if lang == 'pt' else 'We use Google Analytics to understand how the site is used. It only turns on with your permission.' -%}
+<div class="consent-banner" id="consent-banner" role="region" aria-label="{{ 'Consentimento de cookies' if lang == 'pt' else 'Cookie consent' }}" hidden>
+  <p class="consent-text">{{ consentText }}</p>
+  <div class="consent-actions">
+    <button type="button" class="consent-btn consent-accept" data-consent="granted">{{ 'Aceitar' if lang == 'pt' else 'Accept' }}</button>
+    <button type="button" class="consent-btn consent-decline" data-consent="denied">{{ 'Recusar' if lang == 'pt' else 'Decline' }}</button>
+  </div>
+</div>
+<style>
+  .consent-banner { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 1000; max-width: 720px; margin: 0 auto; box-sizing: border-box; padding: 14px 16px; background: #0a2a3b; color: #d9d9d9; font-family: 'Raleway', 'Helvetica Neue', Roboto, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.45; border-radius: 6px; border-top: 3px solid #fcca00; box-shadow: 0 6px 24px rgba(0,0,0,.35); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+  .consent-banner[hidden] { display: none; }
+  .consent-banner .consent-text { margin: 0; flex: 1 1 260px; }
+  .consent-banner .consent-actions { display: flex; gap: 10px; flex: 0 0 auto; }
+  .consent-banner .consent-btn { min-height: 44px; min-width: 96px; padding: 0 18px; font: inherit; font-weight: 700; cursor: pointer; border-radius: 4px; border: 2px solid #05b0df; }
+  .consent-banner .consent-accept { background: #05b0df; color: #fff; }
+  .consent-banner .consent-decline { background: transparent; color: #fff; }
+  .consent-banner .consent-btn:hover { filter: brightness(1.1); }
+  .consent-banner .consent-btn:focus-visible { outline: 3px solid #fcca00; outline-offset: 2px; }
+  @media (max-width: 480px) {
+    .consent-banner { left: 8px; right: 8px; bottom: 8px; padding: 12px; font-size: 13px; }
+    .consent-banner .consent-actions { flex: 1 1 100%; }
+    .consent-banner .consent-btn { flex: 1 1 0; min-width: 0; }
+  }
+</style>
+<script>
+  (function () {
+    var banner = document.getElementById('consent-banner');
+    if (!banner) return;
+    var lastFocus = null;
+    function stored() { try { return localStorage.getItem('nucleo_consent'); } catch (e) { return null; } }
+    function show(focus) {
+      banner.hidden = false;
+      if (focus) { lastFocus = document.activeElement; var b = banner.querySelector('.consent-accept'); if (b) b.focus(); }
+    }
+    function hide() {
+      banner.hidden = true;
+      if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+      lastFocus = null;
+    }
+    if (!stored()) show(false);
+    banner.addEventListener('click', function (event) {
+      var btn = event.target.closest('[data-consent]');
+      if (!btn) return;
+      if (window.nucleoConsent) window.nucleoConsent(btn.getAttribute('data-consent'));
+      hide();
+    });
+    banner.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') hide();
+    });
+    document.addEventListener('click', function (event) {
+      var opener = event.target.closest('[data-consent-open]');
+      if (!opener) return;
+      event.preventDefault();
+      show(true);
+    });
+  })();
+</script>
+{%- endif %}

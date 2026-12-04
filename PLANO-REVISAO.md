@@ -245,3 +245,38 @@ Confirmado pelo Henrique:
 - Cases: os nomes de empresa podem ser exibidos.
 - O prazo de 10 dias é viável.
 - O perfil do Upwork será ajustado em outra sessão.
+
+---
+
+## 12. Experiência de pedido dos pacotes (04/12/2026)
+
+Respostas: `1b, 2a, 3b, 4a, 5a, 6b, 7a, 8a, 9a, 10a, 11a, 12a, 13a` (o Henrique aceitou as recomendações; na 6 não havia recomendação e foi escolhido "2 dias úteis").
+
+- **1b:** painel `<dialog>` na própria página do pacote. O botão é um `<a href>` para `home?interest=…&tier=…#contact`, que funciona sem JS.
+- **2a:** nome, e-mail e mensagem opcional.
+- **3b:** orçamento opcional no formulário da home.
+- **4a:** botões para pacotes, os 3 níveis do CRM e o Passo 0 (CRM e Experience Cloud).
+- **5a:** "Pedir {item}" / "Request {item}" nos cartões; o CTA do hero continua como está.
+- **6b:** "Respondemos em até 2 dias úteis".
+- **7a:** banner próprio com Consent Mode v2 básico: o gtag.js só carrega depois do aceite.
+- **8a:** `generate_lead` com `value` e `currency`.
+- **9a:** UTM, página de entrada e referrer vão em campos ocultos para o Formspree.
+- **10a:** o Henrique criou um link de agenda no Google Calendar. Ele entra em `scheduleUrl` quando for enviado. O `schedule_click` é a última etapa visível no GA4, porque a página do Google não avisa a reserva.
+- **11a:** 4 envios reais de teste, com "[TESTE]" no nome.
+- **12a:** não reverter o `5de1ca8` de novo; o `83d5601` já o desfez e está no master.
+- **13a:** a verificação usa o Claude in Chrome.
+
+### Contrato de eventos
+`window.nucleoTrack(name, params)` (em `head.njk`) acrescenta `site_lang` e `page_type` e só envia com consentimento.
+`window.nucleoAttribution()` devolve `{utm_source, utm_medium, utm_campaign, utm_term, utm_content, landing_page, referrer, interest_param}` (primeiro toque, em sessionStorage).
+Cliques genéricos (em `main.js`) em `[data-track]`: `cta` → `cta_click`, `schedule` → `schedule_click`, `email` → `email_click`, com `item_id` (data-item), `tier` (data-tier), `cta_location` (data-loc) e `form_started` (data-form-started).
+Formulários: `form_start`, `form_submit`, `generate_lead`, `form_error` (`error_type`, `field`) e `form_abandon` (`last_field`, `fields_filled`), todos com `form_id` (`order_panel` / `contact_home`), `item_id` e `tier`.
+
+### Verificação (04/12/2026)
+Feita no Chrome por um subagente que não participou da implementação, em 1280 px e em 390 px (este via iframe). Tudo passou: consentimento, os 10 pacotes, teclado, console e a busca de conteúdo. Foram feitos 4 envios reais "[TESTE] QA". Não foram testados: o `schedule_click` (`scheduleUrl` vazio), o DebugView (precisa do login do Henrique) e a recusa ao vivo (só conferida no código).
+
+### Depois
+- Preencher `scheduleUrl` com o link da agenda do Google e testar o `schedule_click`.
+- No GA4: registrar as dimensões personalizadas (`item_id`, `tier`, `cta_location`, `form_id`, `error_type`, `last_field`, `site_lang`) e marcar `generate_lead` e `schedule_click` como key events.
+- Calendly ou agenda embutida com o item preenchido; Web-to-Lead no Salesforce; versão em ES; teste A/B da copy dos botões.
+- Dar estilo aos links "Preferências de cookies" (hoje usam o estilo padrão de link).

@@ -51,15 +51,18 @@
       "links": [
         {
           "label": "CRM em 10 dias",
-          "url": "/pt/salesforce/crm-em-10-dias/"
+          "url": "/pt/salesforce/crm-em-10-dias/",
+          "interest": "crm-10-days"
         },
         {
           "label": "Diagnóstico",
-          "url": "/pt/salesforce/diagnostico/"
+          "url": "/pt/salesforce/diagnostico/",
+          "interest": "salesforce-diagnostic"
         },
         {
           "label": "Portais Experience Cloud",
-          "url": "/pt/salesforce/experience-cloud/"
+          "url": "/pt/salesforce/experience-cloud/",
+          "interest": "experience-cloud"
         }
       ]
     },
@@ -70,7 +73,8 @@
       "links": [
         {
           "label": "Ver o pacote de agentes de IA",
-          "url": "/pt/agentes-de-ia/"
+          "url": "/pt/agentes-de-ia/",
+          "interest": "ai-agent"
         }
       ]
     },
@@ -81,7 +85,8 @@
       "links": [
         {
           "label": "Ver o pacote de sistemas internos",
-          "url": "/pt/sistemas-internos/"
+          "url": "/pt/sistemas-internos/",
+          "interest": "internal-system"
         }
       ]
     },
@@ -124,7 +129,7 @@
         "label": "Outro"
       }
     ],
-    "budget": "Quanto deseja investir?",
+    "budget": "Quanto deseja investir? (opcional)",
     "budgets": [
       "Até R$ 8 mil",
       "R$ 8–15 mil",

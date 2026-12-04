@@ -9,6 +9,7 @@
    6. Botão "voltar ao topo"
    7. Formulário de contato
    8. Troca de idioma (EN/PT)
+   9. Medição (eventos do Google Analytics; só enviam com consentimento, ver head.njk)
    Todas as partes ignoram elementos que não existem (o script também roda nas páginas internas).
    Os projetos chegam em assets/projects.<idioma>.js (PROJECTS e CATEGORIES), gerado
    automaticamente a partir de src/projects/*.md e src/_data/categories.json.
@@ -396,6 +397,51 @@ var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data
     var status = form.querySelector('.form-status');
     var submitButton = form.querySelector('[type="submit"]');
 
+    var params = new URLSearchParams(location.search);
+    var tierParam = params.get('tier') || '';
+    var started = false;
+    var submitted = false;
+    var lastField = '';
+    var invalidReported = false;
+
+    function common() {
+      var select = form.elements.project_type;
+      return { form_id: 'contact_home', item_id: select ? select.value : '', tier: tierParam || 'none' };
+    }
+    function withCommon(extra) {
+      var p = common();
+      Object.keys(extra || {}).forEach(function (k) { p[k] = extra[k]; });
+      return p;
+    }
+    function markStarted(event) {
+      if (event.target && event.target.name) lastField = event.target.name;
+      if (started) return;
+      started = true;
+      track('form_start', common());
+    }
+    form.addEventListener('focusin', markStarted);
+    form.addEventListener('input', markStarted);
+
+    // campos inválidos: um evento por tentativa de envio
+    form.addEventListener('invalid', function (event) {
+      if (invalidReported) return;
+      invalidReported = true;
+      track('form_error', withCommon({ error_type: 'validation', field: event.target.name }));
+    }, true);
+
+    function filledCount() {
+      var n = 0;
+      Array.prototype.forEach.call(form.elements, function (field) {
+        if (field.name && field.type !== 'submit' && field.type !== 'hidden' && field.value) n++;
+      });
+      return n;
+    }
+    window.addEventListener('pagehide', function () {
+      if (started && !submitted) {
+        track('form_abandon', withCommon({ last_field: lastField, fields_filled: filledCount(), transport_type: 'beacon' }));
+      }
+    });
+
     function setStatus(message, isError) {
       status.textContent = message;
       status.classList.toggle('error', !!isError);
@@ -403,6 +449,10 @@ var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data
 
     form.addEventListener('submit', function (event) {
       event.preventDefault();
+      invalidReported = false;
+      submitted = true;
+      var leadParams = common();
+      track('form_submit', leadParams);
       var data = new FormData(form);
 
       // Texto visível da opção escolhida num select (em vez do valor interno)
@@ -429,6 +479,7 @@ var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data
         window.location.href = 'mailto:' + CONTACT_EMAIL +
           '?subject=' + encodeURIComponent(subject) +
           '&body=' + encodeURIComponent(text);
+        track('generate_lead', withCommon({ method: 'mailto' }));
         setStatus(t('mailOpened'));
         return;
       }
@@ -436,6 +487,13 @@ var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data
       // Com FORM_ENDPOINT (ex.: Formspree): envia sem sair da página
       data.append('_subject', t('mailSubject') + ' - ' + optionLabel('project_type'));
       data.append('_replyto', data.get('email'));
+      if (tierParam) data.append('tier', tierParam);
+      var attribution = (window.nucleoAttribution && window.nucleoAttribution()) || {};
+      Object.keys(attribution).forEach(function (key) {
+        if (attribution[key]) data.append(key, attribution[key]);
+      });
+      data.append('lang', html.lang);
+      data.append('page', location.pathname);
       submitButton.disabled = true;
       setStatus(t('sending'));
 
@@ -445,11 +503,20 @@ var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data
         headers: { 'Accept': 'application/json' }
       })
         .then(function (response) {
-          if (!response.ok) throw new Error('HTTP ' + response.status);
+          if (!response.ok) {
+            var failure = new Error('HTTP ' + response.status);
+            failure.status = response.status;
+            throw failure;
+          }
+          track('generate_lead', leadParams);
           form.reset();
           setStatus(t('sent'));
         })
-        .catch(function () {
+        .catch(function (error) {
+          submitted = false;
+          track('form_error', withCommon({
+            error_type: error && error.status ? (error.status >= 500 ? 'http_5xx' : 'http_4xx') : 'network'
+          }));
           setStatus(t('error', { email: CONTACT_EMAIL }), true);
         })
         .then(function () {
@@ -460,7 +527,7 @@ var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data
     // ?interest=crm-10-days preseleciona o tipo de projeto no formulário
     var interest = new URLSearchParams(location.search).get('interest');
     if (interest) {
-      var select = form.querySelector('select');
+      var select = form.elements.project_type;
       if (select) {
         for (var i = 0; i < select.options.length; i++) {
           if (select.options[i].value === interest) { select.value = interest; break; }
@@ -477,5 +544,39 @@ var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data
     link.addEventListener('click', function () {
       link.href = link.getAttribute('href').split('#')[0] + location.hash;
     });
+  });
+
+
+  /* ---------- 9. Medição (Google Analytics 4) ----------
+     track() só envia se o visitante aceitou (nucleoTrack, em head.njk).
+     Links com data-track="cta|schedule|email" viram eventos; data-item, data-tier,
+     data-loc e data-form-started complementam. */
+  function track(name, params) {
+    if (window.nucleoTrack) window.nucleoTrack(name, params);
+  }
+
+  var TRACK_EVENTS = { cta: 'cta_click', schedule: 'schedule_click', email: 'email_click' };
+
+  document.addEventListener('click', function (event) {
+    var node = event.target.closest && event.target.closest('[data-track]');
+    if (!node) return;
+    var kind = node.getAttribute('data-track');
+    var eventName = TRACK_EVENTS[kind];
+    if (!eventName) return;
+    var params = {
+      item_id: node.getAttribute('data-item') || '',
+      tier: node.getAttribute('data-tier') || '',
+      cta_location: node.getAttribute('data-loc') || '',
+      form_started: node.getAttribute('data-form-started') === '1'
+    };
+    if (kind !== 'cta') params.transport_type = 'beacon';
+    else {
+      try {
+        var url = new URL(node.getAttribute('href') || '', location.href);
+        var interest = url.searchParams.get('interest');
+        if (interest && url.hash === '#contact') params.interest_param = interest;
+      } catch (e) {}
+    }
+    track(eventName, params);
   });
 })();

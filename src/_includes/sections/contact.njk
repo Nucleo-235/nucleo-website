@@ -31,7 +31,7 @@
               </div>
               <div class="form-group">
                 <label for="contact-budget">{{ t.contact.budget }}</label>
-                <select id="contact-budget" name="budget" required>
+                <select id="contact-budget" name="budget">
                   <option value=""></option>
 {%- for option in t.contact.budgets %}
                   <option>{{ option }}</option>
@@ -56,7 +56,7 @@
               <div class="form-group-btn">
                 <input type="submit" value="{{ t.contact.submit }}">
                 {%- if site.scheduleUrl %}
-                <a class="schedule-btn" href="{{ site.scheduleUrl }}" target="_blank" rel="noopener">{{ t.contact.scheduleLabel }}</a>
+                <a class="schedule-btn" href="{{ site.scheduleUrl }}" target="_blank" rel="noopener" data-track="schedule" data-item="" data-loc="home_contact">{{ t.contact.scheduleLabel }}</a>
                 {%- endif %}
               </div>
               <p class="form-status" role="status" aria-live="polite"></p>
@@ -69,7 +69,7 @@
         </div>
         {# Endereço e telefone foram tirados; para voltar, veja o histórico do git. #}
         <div class="links">
-          <div class="email"><p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p></div>
+          <div class="email"><p><a href="mailto:{{ site.email }}" data-track="email" data-loc="home_contact">{{ site.email }}</a></p></div>
           {%- if site.social %}
           <ul class="contact-social">
             {%- for key, url in site.social %}{% if url %}
@@ -77,6 +77,7 @@
             {%- endif %}{% endfor %}
           </ul>
           {%- endif %}
+          <p class="cookie-link"><a href="#" data-consent-open>{{ "Cookie settings" if lang == "en" else "Preferências de cookies" }}</a></p>
         </div>
       </div>
     </section>

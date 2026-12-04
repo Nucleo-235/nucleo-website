@@ -96,3 +96,74 @@ body.inner-page { padding-top: 0; background: var(--white); color: #333; }
 .page-social { list-style: none; display: flex; justify-content: center; gap: 18px; padding: 0; margin: 0 0 10px; }
 .page-footer .page-button-secondary { color: var(--text-white); border-color: var(--text-white); }
 .page-copy { font-size: 13px; opacity: 0.7; }
+
+/* botões dentro dos cartões de nível: alinhados ao fim do cartão */
+.tier { display: flex; flex-direction: column; }
+.tier ul { flex: 1 1 auto; }
+.tier-action { margin: 16px 0 0; }
+.tier-action .page-button { display: block; text-align: center; font-size: 20px; }
+.step0-link { font-weight: 700; white-space: nowrap; }
+
+/* painel de pedido (dialog nativo) */
+.order-panel {
+  border: 0; border-radius: 6px; padding: 0; color: #333; background: var(--white);
+  width: calc(100% - 32px); max-width: 520px; max-height: 90vh; overflow: auto;
+  font-family: var(--font-body);
+}
+.order-panel::backdrop { background: rgba(10, 42, 59, 0.65); }
+.order-panel-inner { padding: 20px; }
+.order-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.order-panel h2 {
+  font-family: var(--font-title); font-weight: 400; letter-spacing: 2px; font-size: 28px;
+  line-height: 1.1; margin: 0; color: var(--bg-header);
+}
+.order-close {
+  flex: none; width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer;
+  font-size: 30px; line-height: 1; color: var(--bg-header); border-radius: 3px;
+}
+.order-close:hover { background: #eef3f3; }
+.order-panel :focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.order-panel input:focus-visible, .order-panel textarea:focus-visible { outline-color: var(--button-blue); }
+
+.order-choices { border: 0; padding: 0; margin: 0 0 16px; min-width: 0; }
+.order-choices legend { font-weight: 700; padding: 0; margin-bottom: 8px; }
+.order-choice {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 8px;
+  border: 1px solid var(--gray-light); border-radius: 4px; cursor: pointer;
+}
+.order-choice:hover { border-color: var(--green); }
+.order-choice:has(input:checked) { border: 2px solid var(--green); padding: 11px 13px; background: #f4f8f8; }
+.order-choice:has(input:focus-visible) { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.order-choice input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--green); }
+.order-choice-text { display: flex; flex: 1; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; min-width: 0; }
+.order-choice-price { font-weight: 700; }
+
+.order-panel .form-group { margin-bottom: 14px; }
+.order-panel .form-group label { display: block; font-weight: 700; margin-bottom: 4px; }
+.order-panel input[type="text"], .order-panel input[type="email"], .order-panel textarea {
+  display: block; width: 100%; box-sizing: border-box; padding: 10px 12px; font: inherit; font-size: 16px;
+  border: 1px solid var(--gray-light); border-radius: 3px; background: var(--white); color: #333;
+}
+.order-panel textarea { resize: vertical; }
+.order-submit { width: 100%; border: 0; cursor: pointer; }
+.order-submit:disabled { opacity: 0.6; cursor: wait; }
+.order-panel .form-status {
+  margin: 14px 0 0; padding: 12px 16px; border-left: 8px solid var(--blue-greenish);
+  background: #f4f8f8; color: var(--bg-header); font-weight: 700; line-height: 1.4;
+}
+.order-panel .form-status:empty { display: none; }
+.order-panel .form-status.error { border-left-color: #c62828; color: #8e1b1b; }
+.order-panel form:focus { outline: none; }
+.order-schedule-wrap { margin: 16px 0 0; text-align: center; }
+.inner-page .order-schedule { color: var(--bg-header); font-weight: 700; }
+
+@media (max-width: 600px) {
+  .order-panel {
+    width: 100%; max-width: none; max-height: 90vh; margin: auto 0 0;
+    border-radius: 12px 12px 0 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .order-panel[open] { animation: order-in 0.18s ease-out; }
+  @keyframes order-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+}

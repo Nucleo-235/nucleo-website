@@ -18,9 +18,9 @@ eleventyComputed:
     <h1>{{ pkg.title }}</h1>
     <p class="package-summary">{{ pkg.summary }}</p>
     <p class="package-actions">
-      <a class="page-button" href="{{ pkg.interestUrl }}">{{ pkg.cta }}</a>
+      <a class="page-button" href="{{ pkg.defaultOrderUrl }}" data-order data-track="cta" data-item="{{ pkg.interest }}" data-tier="{{ pkg.defaultTier }}" data-loc="hero">{{ pkg.cta }}</a>
       {%- if hasSchedule %}
-      <a class="page-button page-button-secondary" href="{{ site.scheduleUrl }}" rel="noopener" target="_blank">{{ ui.book }}</a>
+      <a class="page-button page-button-secondary" href="{{ site.scheduleUrl }}" rel="noopener" target="_blank" data-track="schedule" data-item="{{ pkg.interest }}" data-tier="{{ pkg.defaultTier }}" data-loc="hero">{{ ui.book }}</a>
       {%- endif %}
     </p>
     <p class="package-delivery">{{ ui.delivery }}</p>
@@ -50,6 +50,8 @@ eleventyComputed:
           <li>{{ item }}</li>
           {%- endfor %}
         </ul>
+        {%- set tierId = pkg.orderItems[loop.index0].tier %}
+        <p class="tier-action"><a class="page-button{% if not tier.recommended %} page-button-secondary{% endif %}" href="{{ pkg.orderItems[loop.index0].url }}" data-order data-track="cta" data-item="{{ pkg.interest }}" data-tier="{{ tierId }}" data-loc="tier_card">{{ ui.request }} {{ tier.name }}</a></p>
       </div>
       {%- endfor %}
     </div>
@@ -90,7 +92,7 @@ eleventyComputed:
       {%- endfor %}
       <li>{{ ui.support }}</li>
       {%- if pkg.step0 %}
-      <li>{{ ui.step0 }}</li>
+      <li>{{ ui.step0 }} <a class="step0-link" href="{{ pkg.step0OrderUrl }}" data-order data-track="cta" data-item="{{ pkg.interest }}" data-tier="step0" data-loc="step0">{{ ui.requestStep0 }}</a></li>
       {%- endif %}
       {%- if pkg.licenses %}
       <li>{{ ui.licenses }}</li>
@@ -110,11 +112,12 @@ eleventyComputed:
 
   <section class="package-cta">
     <p class="package-actions">
-      <a class="page-button" href="{{ pkg.interestUrl }}">{{ pkg.cta }}</a>
+      <a class="page-button" href="{{ pkg.defaultOrderUrl }}" data-order data-track="cta" data-item="{{ pkg.interest }}" data-tier="{{ pkg.defaultTier }}" data-loc="page_end">{{ pkg.cta }}</a>
       {%- if hasSchedule %}
-      <a class="page-button page-button-secondary" href="{{ site.scheduleUrl }}" rel="noopener" target="_blank">{{ ui.book }}</a>
+      <a class="page-button page-button-secondary" href="{{ site.scheduleUrl }}" rel="noopener" target="_blank" data-track="schedule" data-item="{{ pkg.interest }}" data-tier="{{ pkg.defaultTier }}" data-loc="page_end">{{ ui.book }}</a>
       {%- endif %}
     </p>
     <p class="package-delivery">{{ ui.contactNote }}</p>
   </section>
+  {% include "order-panel.njk" %}
 </article>

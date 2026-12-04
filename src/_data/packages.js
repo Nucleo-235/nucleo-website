@@ -35,6 +35,21 @@ const UI = {
     price: "Price",
     faq: "Questions",
     recommended: "Recommended",
+    request: "Request",
+    requestStep0: "Request Step 0",
+    step0Label: "Step 0 (paid one-page plan)",
+    panelTitle: "Request:",
+    close: "Close",
+    choose: "What do you want?",
+    yourName: "Your name",
+    yourEmail: "Your email",
+    message: "In one sentence, what do you need? (optional)",
+    send: "Send request",
+    sending: "Sending...",
+    schedule: "Prefer to talk? Book a call",
+    success: "Received. We'll reply within 2 business days with the next step.",
+    error: "Couldn't send right now. Try again or write to {email}.",
+    subjectPrefix: "Order",
     book: "Book a call",
     home: "/",
     contactNote: "Fixed price. Payment by milestones.",
@@ -53,6 +68,21 @@ const UI = {
     price: "Preço",
     faq: "Perguntas frequentes",
     recommended: "Recomendado",
+    request: "Pedir",
+    requestStep0: "Pedir o Passo 0",
+    step0Label: "Passo 0 (plano pago de uma página)",
+    panelTitle: "Pedido:",
+    close: "Fechar",
+    choose: "O que você quer?",
+    yourName: "Seu nome",
+    yourEmail: "Seu e-mail",
+    message: "Em uma frase, o que você precisa? (opcional)",
+    send: "Enviar pedido",
+    sending: "Enviando...",
+    schedule: "Prefere conversar? Agende uma conversa",
+    success: "Recebido. Respondemos em até 2 dias úteis com o próximo passo.",
+    error: "Não foi possível enviar agora. Tente de novo ou escreva para {email}.",
+    subjectPrefix: "Pedido",
     book: "Agendar conversa",
     home: "/pt/",
     contactNote: "Preço fechado. Pagamento por marcos.",
@@ -236,6 +266,7 @@ const PACKAGES = [
 
   {
     id: "diagnostic",
+    order: { price: "diagnostic", label: { en: "Salesforce health check", pt: "Diagnóstico Salesforce" } },
     interest: "salesforce-diagnostic",
     url: { en: "/salesforce/diagnostic/", pt: "/pt/salesforce/diagnostico/" },
     licenses: true,
@@ -335,6 +366,7 @@ const PACKAGES = [
 
   {
     id: "experience-cloud",
+    order: { price: "experienceCloud", label: { en: "Experience Cloud portal", pt: "Portal Experience Cloud" } },
     interest: "experience-cloud",
     step0: true,
     url: { en: "/salesforce/experience-cloud/", pt: "/pt/salesforce/experience-cloud/" },
@@ -435,6 +467,7 @@ const PACKAGES = [
 
   {
     id: "ai-agents",
+    order: { price: "aiAgent", label: { en: "AI agent", pt: "Agente de IA" } },
     interest: "ai-agent",
     url: { en: "/ai-agents/", pt: "/pt/agentes-de-ia/" },
     licenses: false,
@@ -536,6 +569,7 @@ const PACKAGES = [
 
   {
     id: "internal-systems",
+    order: { price: "internalFirstModule", label: { en: "Internal system, first module", pt: "Sistema interno, primeiro módulo" } },
     interest: "internal-system",
     url: { en: "/internal-systems/", pt: "/pt/sistemas-internos/" },
     licenses: false,
@@ -636,9 +670,44 @@ const PACKAGES = [
 
 // ---------- 4. LISTA FINAL (uma entrada por pacote x idioma) ----------
 const LANGS = ["en", "pt"];
+// Itens pedíveis de cada página (alimenta o painel de pedido e os botões).
+function orderItems(pkg, lang) {
+  const cur = lang === "pt" ? "BRL" : "USD";
+  const num = (price) => (lang === "pt" ? price.brl : price.usd);
+  const items = [];
+  if (pkg.id === "crm") {
+    const keys = ["crmEssential", "crmTailored", "crmPortal"];
+    const ids = ["essential", "tailored", "portal"];
+    pkg[lang].tiers.forEach((t, i) =>
+      items.push({ tier: ids[i], label: t.name, price: t.price, value: num(PRICES[keys[i]]), currency: cur })
+    );
+  } else {
+    items.push({
+      tier: "none",
+      label: pkg.order.label[lang],
+      price: money(lang, PRICES[pkg.order.price]),
+      value: num(PRICES[pkg.order.price]),
+      currency: cur,
+    });
+  }
+  if (pkg.step0) {
+    items.push({
+      tier: "step0",
+      label: UI[lang].step0Label,
+      price: money(lang, PRICES.step0),
+      value: num(PRICES.step0),
+      currency: cur,
+    });
+  }
+  return items;
+}
+
 export default PACKAGES.flatMap((pkg) =>
   LANGS.map((lang) => {
     const other = lang === "en" ? "pt" : "en";
+    const defaultTier = pkg.id === "crm" ? "tailored" : "none";
+    const home = (lang === "pt" ? "/pt/" : "/") + "?interest=" + pkg.interest;
+    const items = orderItems(pkg, lang).map((it) => ({ ...it, url: home + "&tier=" + it.tier + "#contact" }));
     return {
       id: pkg.id,
       lang,
@@ -649,6 +718,10 @@ export default PACKAGES.flatMap((pkg) =>
       interestUrl: (lang === "pt" ? "/pt/" : "/") + "?interest=" + pkg.interest + "#contact",
       licenses: !!pkg.licenses,
       step0: !!pkg.step0,
+      orderItems: items,
+      defaultTier,
+      defaultOrderUrl: items.find((it) => it.tier === defaultTier).url,
+      step0OrderUrl: home + "&tier=step0#contact",
       ui: UI[lang],
       ...pkg[lang],
     };
