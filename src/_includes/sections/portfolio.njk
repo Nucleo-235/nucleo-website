@@ -11,7 +11,9 @@
         <ul class="projects"></ul>
         <p class="portfolio-empty" hidden>
           <strong>{{ t.portfolio.emptyTitle }}</strong>
+{%- if not work %}
           {{ t.portfolio.emptyText }} <a href="#contact" class="close-portfolio-to">{{ t.portfolio.emptyLink }}</a>{{ t.portfolio.emptyAfter }}
+{%- endif %}
         </p>
       </nav>
 

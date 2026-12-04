@@ -11,10 +11,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ pageTitle }}</title>
   <meta name="description" content="{{ pageDescription }}">
+{%- if work %}
+  <!-- /work/ (vitrine do Upwork): fora do Google, sem canonical nem versões em outros idiomas -->
+  <meta name="robots" content="noindex, nofollow">
+{%- else %}
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
 
   <!-- Versões em outros idiomas (para o Google). x-default = versão em inglês. -->
-{%- if pkg and pkg.url %}
+{%- endif %}
+{%- if work %}
+{%- elif pkg and pkg.url %}
   <link rel="alternate" hreflang="{{ 'pt-BR' if lang == 'pt' else 'en' }}" href="{{ site.url }}{{ pkg.url }}">
   <link rel="alternate" hreflang="{{ 'pt-BR' if lang == 'en' else 'en' }}" href="{{ site.url }}{{ pkg.counterpart }}">
   <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ pkg.url if lang == 'en' else pkg.counterpart }}">

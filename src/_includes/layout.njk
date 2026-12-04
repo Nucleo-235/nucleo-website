@@ -12,8 +12,14 @@
   <!-- I18N = textos do idioma desta página usados pelo main.js (vêm do bloco "script" de src/_data/i18n/) -->
   <script>var I18N = {{ t.script | dump | safe }};</script>
   <!-- projects.<idioma>.js = lista de projetos do portfolio (gerada de src/projects/); main.js = comportamento da página -->
+{%- if work %}
+  <!-- /work/: versões geradas no build sem os trechos de contato (ver README) -->
+  <script src="/assets/projects.work.js" defer></script>
+  <script src="/assets/main.work.js" defer></script>
+{%- else %}
   <script src="/assets/projects.{{ lang }}.js" defer></script>
   <script src="/assets/main.js" defer></script>
+{%- endif %}
 </head>
 <body>
 

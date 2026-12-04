@@ -1,22 +1,28 @@
 ---
 layout: layout.njk
-# Gera a mesma página em cada idioma: inglês (en) em "/" e português (pt) em "/pt/".
+# Gera a mesma página três vezes: inglês (en) em "/", português (pt) em "/pt/" e a
+# vitrine do Upwork em "/work/" (inglês, sem nenhum contato; veja o README).
 # Os textos de cada idioma ficam em src/_data/i18n/en.json e pt.json.
-languages: [en, pt]
+# "lang" e "work" de cada versão são definidos em index.11tydata.js.
+variants:
+  - { lang: en, url: "/" }
+  - { lang: pt, url: "/pt/" }
+  - { lang: en, url: "/work/", work: true }
 # Listas usadas aqui (para o Eleventy gerar os projetos/pessoas antes desta página)
 eleventyImport:
   collections: [people, peopleTranslations]
 pagination:
-  data: languages
+  data: variants
   size: 1
-  alias: lang
-permalink: "{% if lang == 'en' %}/{% else %}/{{ lang }}/{% endif %}"
+  alias: variant
+permalink: "{{ variant.url }}"
 ---
 {#
   PÁGINA INICIAL: só a ordem das partes do site (a mesma para os dois idiomas).
   Cada linha "include" puxa um arquivo de src/_includes/.
   - Mudar a ordem das seções: mova a linha para cima/baixo.
   - Tirar uma seção: apague a linha (lembre de tirar o link dela em menu.njk).
+  - "work" = versão /work/ (Upwork): tudo que tiver contato fica dentro de {% if not work %}.
   Os textos ficam em src/_data/i18n/en.json (inglês) e pt.json (português);
   "t" abaixo é o conjunto de textos do idioma desta página.
 #}
@@ -29,7 +35,9 @@ permalink: "{% if lang == 'en' %}/{% else %}/{{ lang }}/{% endif %}"
 {% include "sections/what-we-do.njk" %}
 {% include "sections/about.njk" %}
 {% include "sections/people.njk" %}
+{%- if not work %}
 {% include "sections/contact.njk" %}
+{%- endif %}
   </main>
 
 {% include "sections/portfolio.njk" %}

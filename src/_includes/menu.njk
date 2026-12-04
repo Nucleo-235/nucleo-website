@@ -14,8 +14,11 @@
       <li><a href="#offers">{{ t.menu.offers }}</a></li>
       <li><a class="open-portfolio" href="#portfolio">{{ t.menu.portfolio }}</a></li>
       <li><a href="#about">{{ t.menu.about }}</a></li>
+{%- if not work %}
       <li><a href="#contact">{{ t.menu.contact }}</a></li>
+{%- endif %}
     </ul>
+{%- if not work %}
     <p class="menu-heading">{{ t.menu.packagesTitle }}</p>
     <ul class="packages">
 {%- for p in t.menu.packages %}
@@ -29,4 +32,5 @@
       {%- endif %}{% endfor %}
     </ul>
     {%- endif %}
+{%- endif %}
   </nav>

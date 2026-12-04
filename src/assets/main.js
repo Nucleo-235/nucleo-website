@@ -18,6 +18,7 @@
    src/_data/i18n/en.json e pt.json. Não há textos fixos aqui.
    ========================================================= */
 
+// @work-strip:start (este trecho não vai para a /work/; ver README)
 /* ---------- 1. Configuração do formulário ----------
    O endereço do Formspree (formEndpoint) e o e-mail de contato (email)
    ficam em src/_data/site.json e chegam aqui pelo próprio formulário
@@ -27,6 +28,7 @@
 var contactFormElement = document.getElementById('contact-form');
 var FORM_ENDPOINT = (contactFormElement && contactFormElement.getAttribute('data-endpoint')) || '';
 var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data-email')) || 'contato@nucleo.house';
+// @work-strip:end
 
 
 (function () {
@@ -163,6 +165,7 @@ var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data
     var summary = el('div', 'summary');
     summary.innerHTML = project.summary || '';
     info.appendChild(summary);
+    // @work-strip:start (este trecho não vai para a /work/; ver README)
     if (project.link) {
       var link = el('a', 'project-link', t('viewProject'));
       link.href = project.link;
@@ -170,6 +173,7 @@ var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data
       link.rel = 'noopener';
       info.appendChild(link);
     }
+    // @work-strip:end
     item.appendChild(info);
 
     var cats = el('div', 'categories');
@@ -391,6 +395,7 @@ var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data
   });
 
 
+  // @work-strip:start (este trecho não vai para a /work/; ver README)
   /* ---------- 7. Formulário de contato ---------- */
   var form = document.getElementById('contact-form');
   if (form) (function () {
@@ -535,6 +540,7 @@ var CONTACT_EMAIL = (contactFormElement && contactFormElement.getAttribute('data
       }
     }
   })();
+  // @work-strip:end
 
 
   /* ---------- 8. Troca de idioma (EN/PT) ----------

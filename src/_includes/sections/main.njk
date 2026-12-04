@@ -7,8 +7,12 @@
         <h2>{{ t.main.title }}</h2>
         <h3>{{ t.main.subtitle }}</h3>
         <div class="more">
+{%- if work %}
+          <a class="cta-primary open-portfolio" href="#portfolio">{{ t.whatWeDo.seeOurWork }}</a>
+{%- else %}
           <a class="cta-primary" href="#offers" data-track="cta" data-item="" data-tier="none" data-loc="home_hero">{{ t.main.ctaPackages }}</a>
           <a class="cta-secondary" href="#contact" data-track="cta" data-item="" data-tier="none" data-loc="home_hero">{{ t.main.ctaTalk }}</a>
+{%- endif %}
         </div>
       </div>
     </section>

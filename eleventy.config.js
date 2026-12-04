@@ -1,11 +1,21 @@
 // Configuração do Eleventy (gerador do site). Normalmente não precisa mexer aqui.
 // Lê tudo de src/ e gera o site pronto em _site/ (que é o que vai para o Firebase).
+import { readFileSync } from "node:fs";
+import { assertWorkClean } from "./scripts/check-work.js";
 
 export default function (eleventyConfig) {
   // Arquivos copiados como estão (imagens, CSS, JS, fontes, favicon...)
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy("src/favicon.ico");
   eleventyConfig.addPassthroughCopy("src/robots.txt");
+
+  // A /work/ (vitrine do Upwork) é gerada de src/index.njk e não pode ter contato.
+  // Depois de cada build, scripts/check-work.js confere e, se achar algo, o build falha.
+  eleventyConfig.addWatchTarget("src/assets/main.js");
+  eleventyConfig.on("eleventy.after", ({ directories }) => {
+    const site = JSON.parse(readFileSync("src/_data/site.json", "utf8"));
+    assertWorkClean(directories?.output || "_site", site.url);
+  });
 
   // O campo "categories" de cada projeto substitui (não mistura com) src/_data/categories.json
   eleventyConfig.setDataDeepMerge(false);
