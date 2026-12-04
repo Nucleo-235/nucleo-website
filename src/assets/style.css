@@ -507,9 +507,20 @@ body.portfolio-open.viewing-project #header .open-related-portfolio { display: b
 }
 #contact input[type="submit"]:hover { background-color: #0490b6; }
 #contact input[type="submit"]:disabled { opacity: 0.6; cursor: wait; }
-#contact .form-status { margin: 10px 0 0; font-family: var(--font-body); font-size: 15px; }
+/* mensagem após o envio: caixa branca, para não sumir na foto de fundo */
+#contact .form-status {
+  margin: 16px 0 0;
+  padding: 14px 18px;
+  border-left: 8px solid var(--blue-greenish);
+  background: var(--white);
+  color: var(--bg-header);
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
 #contact .form-status:empty { display: none; }
-#contact .form-status.error { color: #ffb3b3; }
+#contact .form-status.error { border-left-color: #c62828; color: #8e1b1b; }
 
 #contact .nucleo-info, #contact .links {
   position: relative;
