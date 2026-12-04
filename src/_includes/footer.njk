@@ -6,4 +6,27 @@
     <div class="back-to-top cd-top">
       <a href="#main" title="{{ t.footer.backToTop }}"><img src="/assets/img/icon-up.png" alt="{{ t.footer.backToTop }}" width="59" height="30"></a>
     </div>
+{%- if work %}
+    <!-- /work/: faixa de fechamento no lugar da seção Contato (logo + preferências de cookies) -->
+    <section class="work-closing" aria-label="Núcleo">
+      <div class="content">
+        <img src="/assets/img/logo-white.svg" alt="Núcleo" width="579" height="119">
+        {%- if site.gaMeasurementId %}
+        <p class="cookie-link"><a href="#" data-consent-open>Cookie settings</a></p>
+        {%- endif %}
+      </div>
+    </section>
+    <style>
+      .work-closing { background: #000; color: var(--white); font-family: var(--font-title); }
+      .work-closing .content { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 48px; padding-bottom: 96px; }
+      .work-closing img { display: block; width: 150px; max-width: 55%; height: auto; }
+      .work-closing .cookie-link { margin: 0; font-size: 18px; letter-spacing: 1px; }
+      .work-closing a { color: var(--text-white); text-decoration: none; }
+      .work-closing a:hover, .work-closing a:focus-visible { color: var(--white); text-decoration: underline; }
+      @media (min-width: 740px), (orientation: landscape) {
+        .work-closing .content { padding-top: 64px; padding-bottom: 64px; }
+        .work-closing img { width: 220px; }
+      }
+    </style>
+{%- endif %}
   </footer>

@@ -12,11 +12,13 @@
                 <h3>{{ t.whatWeDo.salesforce.title }}</h3>
               </div>
               <div class="text"><p>{{ t.whatWeDo.salesforce.text }}</p></div>
+{%- if not work %}
               <ul class="pkg-links">
 {%- for link in t.whatWeDo.salesforce.links %}
                 <li><a href="{{ link.url }}" data-track="cta" data-item="{{ link.interest }}" data-tier="none" data-loc="home_offers">{{ link.label }}</a></li>
 {%- endfor %}
               </ul>
+{%- endif %}
             </div>
           </li>
           <li class="product ai">
@@ -26,11 +28,13 @@
                 <h3>{{ t.whatWeDo.ai.title }}</h3>
               </div>
               <div class="text"><p>{{ t.whatWeDo.ai.text }}</p></div>
+{%- if not work %}
               <ul class="pkg-links">
 {%- for link in t.whatWeDo.ai.links %}
                 <li><a href="{{ link.url }}" data-track="cta" data-item="{{ link.interest }}" data-tier="none" data-loc="home_offers">{{ link.label }}</a></li>
 {%- endfor %}
               </ul>
+{%- endif %}
             </div>
           </li>
           <li class="product systems">
@@ -40,11 +44,13 @@
                 <h3>{{ t.whatWeDo.systems.title }}</h3>
               </div>
               <div class="text"><p>{{ t.whatWeDo.systems.text }}</p></div>
+{%- if not work %}
               <ul class="pkg-links">
 {%- for link in t.whatWeDo.systems.links %}
                 <li><a href="{{ link.url }}" data-track="cta" data-item="{{ link.interest }}" data-tier="none" data-loc="home_offers">{{ link.label }}</a></li>
 {%- endfor %}
               </ul>
+{%- endif %}
             </div>
           </li>
           <li class="more">

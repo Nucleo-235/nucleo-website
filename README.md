@@ -256,3 +256,15 @@ São 10 páginas (5 pacotes x 2 idiomas), geradas por `src/package.njk` a partir
   - `gaMeasurementId`: ID do Google Analytics 4 (ex.: `G-XXXXXXXXXX`). Vazio = nenhum script de analytics.
   - `social.linkedin`, `social.malt`, `social.upwork`: links de perfis. Só aparecem no rodapé se preenchidos.
 - `src/sitemap.njk` gera `/sitemap.xml`; `src/robots.txt` aponta para ele.
+
+## Vitrine do Upwork (/work/)
+
+`/work/` é a home em inglês **sem nenhum meio de contato**, para linkar no portfólio do Upwork. Não é uma cópia: sai do mesmo `src/index.njk` (é a terceira versão da paginação, ao lado de `/` e `/pt/`), com os mesmos textos, CSS, imagens e projetos. Mudou a home, mudou a /work/ no próximo build.
+
+- **O que sai na /work/:** seção Contato, botões do hero (fica só "See past work"), links dos cards para as páginas de pacote, item Contato, lista de pacotes e redes sociais do menu, botão EN/PT, canonical/hreflang e o link externo dos projetos. No lugar do Contato entra uma faixa com o logo e "Cookie settings".
+- **Como marcar algo para não aparecer na /work/:**
+  - nos templates: coloque dentro de `{% if not work %} ... {% endif %}`;
+  - em `src/assets/main.js`: coloque entre as linhas `// @work-strip:start` e `// @work-strip:end`. A /work/ carrega `assets/main.work.js`, gerado a cada build por `src/work-main-js.11ty.js` sem esses trechos (e `assets/projects.work.js`, sem o campo `link`).
+- **Verificação automática:** no fim de todo build, `scripts/check-work.js` lê `_site/work/index.html` e os JS/CSS que ela carrega. Se achar `mailto:`, `tel:`, e-mail, `calendar.app.google`, `<form`, Formspree, WhatsApp, LinkedIn, Instagram, Facebook etc., um link que não seja `#âncora` ou `/assets/...`, ou um endereço `https://` fora da lista permitida, **o build falha** e mostra a linha. Rodar à parte: `npm run check:work` (depois de um build).
+- **SEO:** `noindex, nofollow` (meta tag e header `X-Robots-Tag` em `firebase.json`), fora do `sitemap.xml`, sem canonical. Nenhuma página do site linka para a /work/.
+- **Ver localmente:** `npm start` e abra `http://localhost:8080/work/`.

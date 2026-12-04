@@ -11,8 +11,10 @@
       <div class="current-page"><a class="open-portfolio" href="#portfolio">{{ t.header.portfolio }}</a></div>
     </div>
     <div class="menu">
+{%- if not work %}
       <!-- troca de idioma: leva para a mesma página no outro idioma -->
       <a class="lang-switch" href="{{ other.meta.url }}" hreflang="{{ other.meta.htmlLang }}" lang="{{ other.meta.htmlLang }}" title="{{ t.langSwitch.title }}" aria-label="{{ t.langSwitch.title }}">{{ t.langSwitch.label }}</a>
+{%- endif %}
       <!-- botões do portfolio: só aparecem com o portfolio aberto -->
       <div class="sub-menu-links">
         <a class="open-related-portfolio" href="#portfolio" title="{{ t.header.allProjects }}"><img src="/assets/img/icon-portfolio-related.png" alt="{{ t.header.allProjects }}" width="33" height="35"></a>

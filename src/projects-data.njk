@@ -1,6 +1,7 @@
 ---
-# Gera um arquivo por idioma: assets/projects.en.js e assets/projects.pt.js
-languages: [en, pt]
+# Gera um arquivo por idioma: assets/projects.en.js e assets/projects.pt.js,
+# mais assets/projects.work.js (inglês, sem o link externo dos projetos) para a /work/
+languages: [en, pt, work]
 # Listas usadas aqui (para o Eleventy gerar os projetos/pessoas antes desta página)
 eleventyImport:
   collections: [projects, projectsTranslations]
@@ -16,16 +17,17 @@ eleventyExcludeFromCollections: true
   Não edite: os projetos ficam em src/projects/*.md (português) e *.en.md (inglês),
   e as categorias em src/_data/categories.json.
 #}
+{%- set textLang = "en" if lang == "work" else lang %}
 /* Arquivo gerado automaticamente a partir de src/projects/ e src/_data/categories.json. Não edite aqui. */
 var PROJECTS = [
 {%- for item in collections.projects | sortByOrder %}
-{%- set p = item | localize(lang, collections.projectsTranslations) %}
-  {{ { slug: p.slug, name: p.data.name, summary: (p.content | trim), categories: p.data.categories, thumb: (p.data.thumb | abs), image: (p.data.image | abs), link: p.data.link } | dump | safe }}{% if not loop.last %},{% endif %}
+{%- set p = item | localize(textLang, collections.projectsTranslations) %}
+  {{ { slug: p.slug, name: p.data.name, summary: (p.content | trim), categories: p.data.categories, thumb: (p.data.thumb | abs), image: (p.data.image | abs), link: (undefined if lang == "work" else p.data.link) } | dump | safe }}{% if not loop.last %},{% endif %}
 {%- endfor %}
 ];
 
 var CATEGORIES = {
 {%- for key, label in categories %}{% if key[0] != "_" %}
-  {{ key | dump | safe }}: {{ (label[lang] or label.pt or key) | dump | safe }},
+  {{ key | dump | safe }}: {{ (label[textLang] or label.pt or key) | dump | safe }},
 {%- endif %}{% endfor %}
 };
