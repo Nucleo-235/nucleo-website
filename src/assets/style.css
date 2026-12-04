@@ -229,20 +229,24 @@ body.portfolio-open.viewing-project #header .open-related-portfolio { display: b
 #main {
   margin-top: var(--header-height);
   padding-top: 10px;
-  min-height: calc(100vh - var(--header-height));
   text-align: center;
   overflow: hidden;
+}
+/* mosaico: mostra 4 das 5 fileiras, para o topo inteiro caber numa tela */
+#main::before {
+  content: "";
+  display: block;
+  height: 232px;
   background: url('img/pattern-nucleo-header.png') no-repeat top center;
-  background-origin: content-box;
   background-size: auto 294px;
 }
 #main .content {
   display: flow-root;
-  padding-top: 290px;
   text-align: center;
 }
 #main h1, #main h2, #main h3 { font-family: var(--font-body); }
-#main h1 { float: left; width: 100%; margin: 20px 0 10px; }
+#main h1 { float: left; width: 100%; margin: 16px 0 6px; }
+#main h1 img { max-width: 240px; height: auto; }
 #main h2, #main h3 {
   float: right;
   width: 100%;
@@ -251,40 +255,51 @@ body.portfolio-open.viewing-project #header .open-related-portfolio { display: b
   font-weight: 400;
   text-align: center;
 }
-#main h2 { color: #333; padding: 0 20px; font-size: 22px; line-height: 1.3; }
-#main h3 { margin-bottom: 10px; padding: 0 20px; color: var(--blue-greenish); font-size: 16px; line-height: 1.5; }
+#main h2 { color: #333; padding: 0 20px; font-size: 20px; line-height: 1.3; text-wrap: balance; }
+#main h3 { padding: 0 20px; color: var(--blue-greenish); font-size: 15px; line-height: 1.45; }
+/* botões: mesma largura e altura; empilhados no celular, lado a lado no computador */
 #main .more {
   clear: both;
   float: right;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
   width: 100%;
-  margin-top: 20px;
+  margin-top: 18px;
   padding: 0 30px;
-  text-align: center;
 }
 #main .more a {
-  display: inline-block;
-  padding: 0 40px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 280px;
+  min-height: 46px;
+  padding: 6px 16px;
   border: 3px solid var(--gray-light);
   border-top: none;
   color: var(--black);
-  font-size: 1.3em;
+  font-size: 1.05em;
   line-height: 1.3em;
+  text-align: center;
   text-transform: uppercase;
   text-decoration: none;
 }
 #main .more a:hover { background-color: var(--gray-light); }
-#main .more a { margin: 5px 6px; font-size: 1.1em; }
 #main .more a.cta-primary { background: var(--blue-greenish); border-color: var(--blue-greenish); color: var(--white); }
 #main .more a.cta-primary:hover { opacity: 0.85; }
 
 @media (min-width: 740px), (orientation: landscape) {
-  #main { min-height: 294px; padding-top: 0; }
-  #main .content { max-width: 720px; padding-top: 310px; }
-  #main h1 { width: 50%; }
-  #main h2, #main h3 { width: 50%; padding-left: 30px; text-align: left; }
-  #main h2 { margin-top: 50px; font-size: 24px; }
-  #main h3 { clear: right; margin-top: 20px; font-size: 15px; }
-  #main .more { width: 50%; margin-top: 30px; padding: 0 24px; text-align: left; }
+  #main { padding-top: 0; }
+  #main .content { max-width: min(860px, 100%); padding-top: 24px; }
+  #main h1 { width: 50%; margin-top: 8px; }
+  #main h1 img { max-width: 100%; }
+  #main h2, #main h3 { width: 50%; padding: 0 0 0 30px; text-align: left; }
+  #main h2 { margin-top: 0; font-size: 24px; }
+  #main h3 { clear: right; margin-top: 16px; }
+  #main .more { flex-direction: row; flex-wrap: wrap; align-items: stretch; width: 50%; margin-top: 22px; padding: 0 0 0 30px; }
+  #main .more a { flex: 1 1 auto; width: auto; max-width: none; padding: 6px 8px; font-size: 0.95em; white-space: nowrap; }
 }
 
 
@@ -350,17 +365,17 @@ body.portfolio-open.viewing-project #header .open-related-portfolio { display: b
 #offers .offer-list > li:nth-child(4) { background-color: rgb(17, 135, 128); }
 
 #offers a { color: var(--black); text-decoration: none; }
-#offers li.product { padding: 8% 10% 10%; }
-#offers .product-container { display: block; max-width: 95%; text-align: left; }
-#offers .title { margin-bottom: 20px; }
+#offers li.product { display: flex; flex-direction: column; padding: 8% 10% 10%; }
+/* o cartão é uma coluna: título e texto em cima, links dos pacotes no rodapé */
+#offers .product-container { display: flex; flex: 1; flex-direction: column; max-width: 95%; text-align: left; }
+#offers .title { display: flex; align-items: center; min-height: 54px; margin-bottom: 20px; }
+#offers .title img { flex: none; }
 #offers .title > * {
-  display: inline-block;
-  vertical-align: middle;
   font-family: var(--font-body);
   text-transform: uppercase;
 }
 #offers .title img { height: 54px; width: auto; }
-#offers h3 { margin: 0; padding-left: 15px; font-size: 20px; }
+#offers h3 { margin: 0; padding-left: 15px; font-size: 20px; line-height: 1.2; }
 #offers .text {
   font-size: 14px;
   text-transform: uppercase;
@@ -384,10 +399,10 @@ body.portfolio-open.viewing-project #header .open-related-portfolio { display: b
   border-top: none;
 }
 #offers li.product .actions { position: absolute; right: 40px; bottom: 20px; }
-#offers .pkg-links { display: block; margin: 14px 0 0; padding: 0; list-style: none; }
+#offers .pkg-links { display: block; margin: auto 0 0; padding: 28px 0 0; list-style: none; }
 #offers .pkg-links li { position: static; width: auto; margin: 0 0 6px; background: none; overflow: visible; }
 #offers .pkg-links a { font-family: var(--font-title-2); font-size: 20px; letter-spacing: 2px; text-decoration: underline; }
-#offers .pkg-links a::after { content: " \2192"; }
+#offers .pkg-links a::after { content: "\00a0\2192"; }
 #offers .pkg-links a:hover { opacity: 0.75; }
 
 /* cartão verde "Nosso Portfolio" */
@@ -409,6 +424,12 @@ body.portfolio-open.viewing-project #header .open-related-portfolio { display: b
 @media (min-width: 740px), (orientation: landscape) {
   #offers li.product { width: 27%; padding: 3% 4% 4%; }
   #offers li.more { width: 19%; padding: 2%; }
+}
+/* telas médias: cartões estreitos, então o título vai embaixo do ícone */
+@media (min-width: 740px) and (max-width: 1099px), (orientation: landscape) and (max-width: 1099px) {
+  #offers .title { flex-direction: column; align-items: flex-start; gap: 10px; min-height: 112px; }
+  #offers h3 { padding-left: 0; font-size: 17px; }
+  #offers .pkg-links a { font-size: 17px; letter-spacing: 1px; }
 }
 
 
