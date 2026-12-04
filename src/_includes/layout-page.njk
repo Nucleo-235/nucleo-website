@@ -1,0 +1,22 @@
+{#
+  MOLDURA DAS PÁGINAS INTERNAS (pacotes etc.): cabeçalho e rodapé simples.
+  Espera "lang" nos dados da página.
+#}
+{%- set t = i18n[lang] -%}
+<!doctype html>
+<html lang="{{ t.meta.htmlLang }}">
+<head>
+{% include "head.njk" %}
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/page.css">
+  <script>var I18N = {{ t.script | dump | safe }};</script>
+  <script src="/assets/main.js" defer></script>
+</head>
+<body class="inner-page">
+{% include "page-header.njk" %}
+<main class="page-main">
+{{ content | safe }}
+</main>
+{% include "page-footer.njk" %}
+</body>
+</html>

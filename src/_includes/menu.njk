@@ -3,7 +3,7 @@
   - Cada <li> é um item: href="#id-da-seção" leva até a seção.
   - Para tirar um item, apague a linha <li>...</li> inteira.
   - Textos: bloco "menu" de src/_data/i18n/<idioma>.json.
-  - O endereço do Facebook vem de src/_data/site.json.
+  - Links sociais: site.social (src/_data/site.json); só aparecem os preenchidos.
 #}
   <nav id="menu" aria-label="{{ t.menu.ariaLabel }}" aria-hidden="true">
     <button type="button" class="close-menu" title="{{ t.menu.close }}">
@@ -11,11 +11,22 @@
     </button>
     <ul class="internal">
       <li><a href="#main">{{ t.menu.home }}</a></li>
+      <li><a href="#offers">{{ t.menu.offers }}</a></li>
       <li><a class="open-portfolio" href="#portfolio">{{ t.menu.portfolio }}</a></li>
       <li><a href="#about">{{ t.menu.about }}</a></li>
       <li><a href="#contact">{{ t.menu.contact }}</a></li>
     </ul>
-    <ul class="social">
-      <li><a href="{{ site.facebook }}" target="_blank" rel="noopener"><img src="/assets/img/icon-facebook.png" alt="{{ t.menu.facebook }}" width="48" height="47"></a></li>
+    <p class="menu-heading">{{ t.menu.packagesTitle }}</p>
+    <ul class="packages">
+{%- for p in t.menu.packages %}
+      <li><a href="{{ p.url }}">{{ p.label }}</a></li>
+{%- endfor %}
     </ul>
+    {%- if site.social and (site.social.linkedin or site.social.malt or site.social.upwork) %}
+    <ul class="social">
+      {%- for key, url in site.social %}{% if url %}
+      <li><a href="{{ url }}" target="_blank" rel="noopener">{{ t.menu[key] or key }}</a></li>
+      {%- endif %}{% endfor %}
+    </ul>
+    {%- endif %}
   </nav>

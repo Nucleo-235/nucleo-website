@@ -9,7 +9,7 @@
      5. Menu
      6. Principal (#main)
      7. Quem Somos (#about)
-     8. O que fazemos (#what_we_do)
+     8. O que fazemos (#offers)
      9. Pessoas (#people)
     10. Contato (#contact)
     11. Rodapé / voltar ao topo
@@ -203,6 +203,21 @@ body.portfolio-open.viewing-project #header .open-related-portfolio { display: b
 }
 #menu li a:hover { color: var(--white); }
 #menu .social a { margin-right: 0; padding: 0; }
+#menu .menu-heading {
+  clear: both;
+  float: right;
+  width: 100%;
+  margin: var(--vertical) var(--side) 0 0;
+  padding-right: 0;
+  font-family: var(--font-title);
+  font-size: 22px;
+  letter-spacing: 3px;
+  text-align: right;
+  color: var(--white);
+}
+#menu ul.packages { margin-top: 10px; }
+#menu ul.packages li:not(:last-child) { margin-bottom: 4px; }
+#menu ul.packages li a { font-size: 28px; line-height: 32px; }
 
 @media (min-width: 740px), (orientation: landscape) {
   /* no computador o menu só ocupa a altura do conteúdo */
@@ -214,20 +229,24 @@ body.portfolio-open.viewing-project #header .open-related-portfolio { display: b
 #main {
   margin-top: var(--header-height);
   padding-top: 10px;
-  min-height: calc(100vh - var(--header-height));
   text-align: center;
   overflow: hidden;
+}
+/* mosaico: mostra 4 das 5 fileiras, para o topo inteiro caber numa tela */
+#main::before {
+  content: "";
+  display: block;
+  height: 232px;
   background: url('img/pattern-nucleo-header.png') no-repeat top center;
-  background-origin: content-box;
   background-size: auto 294px;
 }
 #main .content {
   display: flow-root;
-  padding-top: 290px;
   text-align: center;
 }
 #main h1, #main h2, #main h3 { font-family: var(--font-body); }
-#main h1 { float: left; width: 100%; margin: 20px 0 10px; }
+#main h1 { float: left; width: 100%; margin: 16px 0 6px; }
+#main h1 img { max-width: 240px; height: auto; }
 #main h2, #main h3 {
   float: right;
   width: 100%;
@@ -236,36 +255,51 @@ body.portfolio-open.viewing-project #header .open-related-portfolio { display: b
   font-weight: 400;
   text-align: center;
 }
-#main h2 { color: #333; }
-#main h3 { margin-bottom: 10px; color: var(--blue-greenish); }
+#main h2 { color: #333; padding: 0 20px; font-size: 20px; line-height: 1.3; text-wrap: balance; }
+#main h3 { padding: 0 20px; color: var(--blue-greenish); font-size: 15px; line-height: 1.45; }
+/* botões: mesma largura e altura; empilhados no celular, lado a lado no computador */
 #main .more {
   clear: both;
   float: right;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
   width: 100%;
-  margin-top: 20px;
+  margin-top: 18px;
   padding: 0 30px;
-  text-align: center;
 }
 #main .more a {
-  display: inline-block;
-  padding: 0 40px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 280px;
+  min-height: 46px;
+  padding: 6px 16px;
   border: 3px solid var(--gray-light);
   border-top: none;
   color: var(--black);
-  font-size: 1.3em;
+  font-size: 1.05em;
   line-height: 1.3em;
+  text-align: center;
   text-transform: uppercase;
   text-decoration: none;
 }
 #main .more a:hover { background-color: var(--gray-light); }
+#main .more a.cta-primary { background: var(--blue-greenish); border-color: var(--blue-greenish); color: var(--white); }
+#main .more a.cta-primary:hover { opacity: 0.85; }
 
 @media (min-width: 740px), (orientation: landscape) {
-  #main { min-height: 294px; padding-top: 0; }
-  #main .content { max-width: 720px; padding-top: 310px; }
-  #main h1 { width: 50%; }
-  #main h2, #main h3 { width: 50%; padding-left: 30px; text-align: left; }
-  #main h2 { margin-top: 50px; }
-  #main .more { width: 50%; margin-top: 50px; text-align: left; }
+  #main { padding-top: 0; }
+  #main .content { max-width: min(860px, 100%); padding-top: 24px; }
+  #main h1 { width: 50%; margin-top: 8px; }
+  #main h1 img { max-width: 100%; }
+  #main h2, #main h3 { width: 50%; padding: 0 0 0 30px; text-align: left; }
+  #main h2 { margin-top: 0; font-size: 24px; }
+  #main h3 { clear: right; margin-top: 16px; }
+  #main .more { flex-direction: row; flex-wrap: wrap; align-items: stretch; width: 50%; margin-top: 22px; padding: 0 0 0 30px; }
+  #main .more a { flex: 1 1 auto; width: auto; max-width: none; padding: 6px 8px; font-size: 0.95em; white-space: nowrap; }
 }
 
 
@@ -290,6 +324,9 @@ body.portfolio-open.viewing-project #header .open-related-portfolio { display: b
   background-size: 135px auto;
 }
 #about .text p { color: var(--text-white); }
+#about .text p.eyebrow { margin: 0 0 10px; color: var(--yellow); font-family: var(--font-title); font-size: 24px; letter-spacing: 3px; text-transform: uppercase; }
+#about .about-points { margin: 20px 0 0; padding-left: 20px; color: var(--text-white); }
+#about .about-points li { margin-bottom: 8px; }
 #about strong {
   font-family: var(--font-title-2);
   font-size: 30px;
@@ -307,51 +344,51 @@ body.portfolio-open.viewing-project #header .open-related-portfolio { display: b
 }
 
 
-/* ---------- 8. O que fazemos (#what_we_do) ---------- */
-#what_we_do { padding-left: 0; padding-right: 0; }
-#what_we_do .content { width: 100%; padding: 0; }
-#what_we_do ul {
+/* ---------- 8. Pacotes (#offers) ---------- */
+#offers { padding-left: 0; padding-right: 0; }
+#offers .content { width: 100%; padding: 0; }
+#offers ul.offer-list {
   display: flex;
   flex-wrap: wrap;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-#what_we_do li {
+#offers .offer-list > li {
   position: relative;
   width: 100%;
   overflow: hidden;
 }
-#what_we_do li:nth-child(1) { background-color: rgb(229, 229, 229); }
-#what_we_do li:nth-child(2) { background-color: rgb(201, 201, 201); }
-#what_we_do li:nth-child(3) { background-color: rgb(226, 226, 226); }
-#what_we_do li:nth-child(4) { background-color: rgb(17, 135, 128); }
+#offers .offer-list > li:nth-child(1) { background-color: rgb(229, 229, 229); }
+#offers .offer-list > li:nth-child(2) { background-color: rgb(201, 201, 201); }
+#offers .offer-list > li:nth-child(3) { background-color: rgb(226, 226, 226); }
+#offers .offer-list > li:nth-child(4) { background-color: rgb(17, 135, 128); }
 
-#what_we_do a { color: var(--black); text-decoration: none; }
-#what_we_do li.product { padding: 8% 10% 20%; }
-#what_we_do .product-container { display: block; max-width: 95%; text-align: left; }
-#what_we_do .title { margin-bottom: 20px; }
-#what_we_do .title > * {
-  display: inline-block;
-  vertical-align: middle;
+#offers a { color: var(--black); text-decoration: none; }
+#offers li.product { display: flex; flex-direction: column; padding: 8% 10% 10%; }
+/* o cartão é uma coluna: título e texto em cima, links dos pacotes no rodapé */
+#offers .product-container { display: flex; flex: 1; flex-direction: column; max-width: 95%; text-align: left; }
+#offers .title { display: flex; align-items: center; min-height: 54px; margin-bottom: 20px; }
+#offers .title img { flex: none; }
+#offers .title > * {
   font-family: var(--font-body);
   text-transform: uppercase;
 }
-#what_we_do .title img { height: 54px; width: auto; }
-#what_we_do h3 { margin: 0; padding-left: 15px; font-size: 20px; }
-#what_we_do .text {
+#offers .title img { height: 54px; width: auto; }
+#offers h3 { margin: 0; padding-left: 15px; font-size: 20px; line-height: 1.2; }
+#offers .text {
   font-size: 14px;
   text-transform: uppercase;
   border-bottom: 1px solid var(--black);
 }
 
 /* botão "Veja nosso trabalho" com o colchete desenhado em volta */
-#what_we_do .actions a {
+#offers .actions a {
   position: relative;
   font-family: var(--font-title-2);
   letter-spacing: 2px;
 }
-#what_we_do .actions a::before {
+#offers .actions a::before {
   content: "";
   position: absolute;
   top: 40%;
@@ -361,129 +398,64 @@ body.portfolio-open.viewing-project #header .open-related-portfolio { display: b
   border: 2px solid var(--black);
   border-top: none;
 }
-#what_we_do li.product .actions { position: absolute; right: 40px; bottom: 20px; }
+#offers li.product .actions { position: absolute; right: 40px; bottom: 20px; }
+#offers .pkg-links { display: block; margin: auto 0 0; padding: 28px 0 0; list-style: none; }
+#offers .pkg-links li { position: static; width: auto; margin: 0 0 6px; background: none; overflow: visible; }
+#offers .pkg-links a { font-family: var(--font-title-2); font-size: 20px; letter-spacing: 2px; text-decoration: underline; }
+#offers .pkg-links a::after { content: "\00a0\2192"; }
+#offers .pkg-links a:hover { opacity: 0.75; }
 
 /* cartão verde "Nosso Portfolio" */
-#what_we_do li.more {
+#offers li.more {
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 5%;
   text-align: center;
 }
-#what_we_do li.more .more-container { width: 100%; }
-#what_we_do li.more img { width: 35%; height: auto; }
-#what_we_do li.more .actions { margin-top: 30px; }
-#what_we_do li.more .actions a { color: var(--white); }
-#what_we_do li.more .actions a::before { border-color: var(--white); left: -15px; right: -15px; }
+#offers li.more .more-container { width: 100%; }
+#offers li.more { padding: 8% 5%; }
+#offers li.more .actions { margin-top: 30px; }
+#offers li.more .actions a { color: var(--white); }
+#offers li.more .actions a::before { border-color: var(--white); left: -15px; right: -15px; }
 
-#what_we_do a:hover .text, #what_we_do .actions a:hover { opacity: 0.75; }
+#offers a:hover .text, #offers .actions a:hover { opacity: 0.75; }
 
 @media (min-width: 740px), (orientation: landscape) {
-  #what_we_do li.product { width: 27%; padding: 3% 4% 6%; }
-  #what_we_do li.more { width: 19%; padding: 2%; }
+  #offers li.product { width: 27%; padding: 3% 4% 4%; }
+  #offers li.more { width: 19%; padding: 2%; }
+}
+/* telas médias: cartões estreitos, então o título vai embaixo do ícone */
+@media (min-width: 740px) and (max-width: 1099px), (orientation: landscape) and (max-width: 1099px) {
+  #offers .title { flex-direction: column; align-items: flex-start; gap: 10px; min-height: 112px; }
+  #offers h3 { padding-left: 0; font-size: 17px; }
+  #offers .pkg-links a { font-size: 17px; letter-spacing: 1px; }
 }
 
 
-/* ---------- 9. Pessoas (#people) ---------- */
-#people .content { position: relative; }
+/* ---------- 9. Quem conduz (#people) ---------- */
 #people h2 {
   color: var(--gray);
   font-family: var(--font-title);
   font-size: 30px;
   font-weight: 700;
 }
-
-/* carrossel: todas as pessoas ocupam o mesmo lugar e só a .active aparece
-   (assim a altura fica a da pessoa com o maior texto e nada "pula") */
-#people .people-list {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-#people .people-list > li {
-  grid-area: 1 / 1;
-  overflow: hidden;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.5s, visibility 0s 0.5s;
-}
-/* no celular só a pessoa ativa ocupa espaço (evita um vão enorme) */
-@media (max-width: 739px) and (orientation: portrait) {
-  #people .people-list > li:not(.active) { display: none; }
-}
-#people .people-list > li.active {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 0.5s;
-}
-#people .main {
-  position: relative;
-  display: flow-root;
-  border-bottom: 1px solid var(--gray);
-}
-#people .main > strong {
-  position: absolute;
-  left: 0;
-  right: 130px;           /* não passa por cima da foto */
-  bottom: 0;
-  font-family: var(--font-title);
-  font-size: 40px;
-  line-height: 1;
-  font-weight: 400;
-  color: var(--green);
-}
-#people .avatar {
-  float: right;
-  margin-right: 10px;
-}
+#people .founder { display: flow-root; margin-top: 20px; }
+#people .avatar { float: left; margin: 0 20px 10px 0; }
 #people .avatar img { display: block; width: 120px; height: auto; }
-/* "foto" de quem ainda não tem imagem: iniciais num círculo */
 #people .avatar .initials {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 110px;
-  height: 110px;
-  margin: 5px;
-  border-radius: 50%;
-  background: #e5e5e5;
-  color: #9a9a9a;
-  font-family: var(--font-title);
-  font-size: 44px;
-  letter-spacing: 2px;
+  display: flex; align-items: center; justify-content: center;
+  width: 110px; height: 110px; border-radius: 50%;
+  background: #e5e5e5; color: #9a9a9a;
+  font-family: var(--font-title); font-size: 44px; letter-spacing: 2px;
 }
-#people .details { padding-top: 10px; }
 #people .details > * { display: block; }
-#people .summary {
-  margin-bottom: 10px;
-  font-family: var(--font-title);
-  font-size: 20px;
-  color: var(--green);
-}
-
-/* seta "próxima pessoa" */
-#people .goto-next {
-  position: absolute;
-  right: 0;
-  top: calc(var(--vertical) + 10px);
-  padding: 5px;
-}
-#people .goto-next img { display: block; height: 40px; width: auto; }
+#people .name { font-family: var(--font-title); font-size: 40px; line-height: 1; font-weight: 400; color: var(--green); }
+#people .summary { margin: 4px 0 12px; font-family: var(--font-title); font-size: 20px; color: var(--green); }
 
 @media (min-width: 740px), (orientation: landscape) {
-  #people .main > strong { right: 200px; }
-  #people .avatar { min-height: 150px; }
   #people .avatar img { width: 190px; }
-  #people .avatar .initials { width: 150px; height: 150px; margin: 20px; font-size: 60px; }
-  #people .summary { margin-bottom: 30px; }
-  #people .goto-next { top: 50%; }
-  #people .goto-next img { height: auto; }
-}
-/* em telas largas a seta fica fora do texto, como no original */
-@media (min-width: 1100px) {
-  #people .goto-next { right: -100px; }
+  #people .avatar .initials { width: 150px; height: 150px; font-size: 60px; }
 }
 
 
@@ -546,6 +518,13 @@ body.portfolio-open.viewing-project #header .open-related-portfolio { display: b
 }
 #contact .nucleo-info img { width: 100%; max-width: 60%; margin-bottom: 20px; }
 #contact .links a { color: var(--white); text-decoration: none; }
+#contact .contact-social { margin: 10px 0 0; padding: 0; list-style: none; font-size: 16px; }
+#contact .schedule-btn {
+  display: inline-block; margin: 10px 0 0 10px; padding: 7px 25px;
+  border: 1px solid var(--white); color: var(--white);
+  font-family: var(--font-title); font-size: 18px; letter-spacing: 2px; text-decoration: none;
+}
+#contact .schedule-btn:hover { background: rgba(255, 255, 255, 0.15); }
 
 @media (min-width: 740px), (orientation: landscape) {
   #contact { background-image: url('img/weather-no-forecast-bg.png'); }
@@ -726,6 +705,8 @@ body.portfolio-open .back-to-top { display: none; }
 #portfolio .category_front-end-dev svg { fill: #f77495; }
 #portfolio .category_back-end-dev svg { fill: #fac800; }
 #portfolio .category_mobile svg { fill: #63c7b8; }
+#portfolio .category_internal-system svg { fill: #118780; }
+#portfolio .category_automation svg { fill: #f77f00; }
 
 #portfolio .project-item .image { clear: both; }
 #portfolio .project-item .image img { display: block; width: 100%; margin-top: 20px; }
