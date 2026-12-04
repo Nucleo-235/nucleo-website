@@ -243,16 +243,3 @@ O domínio próprio se configura em Firebase Console → Hosting → "Adicionar 
 ## Histórico
 
 A versão anterior (Rails 4.2) está no histórico do git, no commit `4e8a4e9`.
-
-## Páginas de pacote
-
-São 10 páginas (5 pacotes x 2 idiomas), geradas por `src/package.njk` a partir de **um único arquivo**: `src/_data/packages.js`.
-
-- **Textos e preços**: tudo em `src/_data/packages.js`. Os preços ficam no objeto `PRICES` no topo (BRL para PT, USD para EN; a formatação é automática). Os rótulos fixos (títulos de bloco) ficam em `UI`; o texto de cada pacote, em `PACKAGES`.
-- **Visual**: `src/assets/page.css` (usa as cores e fontes de `style.css`). Cabeçalho e rodapé: `src/_includes/page-header.njk` e `page-footer.njk`.
-- **Adicionar uma página**: copie um bloco de `PACKAGES` em `packages.js`, troque `id`, `interest`, `url` (EN e PT) e os textos. Ela entra sozinha no `sitemap.xml`. Para o botão chegar ao formulário com o tipo marcado, `interest` deve ser um valor existente no select do formulário de contato.
-- **Links do site** (`src/_data/site.json`):
-  - `scheduleUrl`: link de agenda (ex.: Calendly). Vazio = o botão "Agendar conversa" não aparece.
-  - `gaMeasurementId`: ID do Google Analytics 4 (ex.: `G-XXXXXXXXXX`). Vazio = nenhum script de analytics.
-  - `social.linkedin`, `social.malt`, `social.upwork`: links de perfis. Só aparecem no rodapé se preenchidos.
-- `src/sitemap.njk` gera `/sitemap.xml`; `src/robots.txt` aponta para ele.

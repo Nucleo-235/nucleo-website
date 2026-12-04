@@ -1,10 +1,10 @@
 ---
 name: ofcdesk connect website
-order: 30
-categories: [development, back-end-dev, internal-system]
+order: 100
+categories: [development, back-end-dev, system, template]
 thumb: assets/img/projects/ofcdesk-connect-website-thumb.jpg
 image: assets/img/projects/ofcdesk-connect-website.jpg
 ---
-A ofcdesk precisava de um sistema web que resolvesse, da forma mais simples possível, os problemas de seus clientes: orçamentos, renderização e conversão de arquivos.
+Acreditando que a web e aplicativos podem ajudar muito seus clientes, a ofcdesk precisava de um website que usasse as tecnologias mais novas existentes para resolver os problemas (orçamentos, renderização e conversão de arquivos) de seus clientes da forma mais simples e intuitiva possível.
 
-O projeto foi entregue em fases, seguindo um roadmap de funções em que cada versão trazia algo útil ao cliente: primeiro um beta só com conversões, passado a beta testers; depois o sistema completo de assinatura e pagamento; e, na etapa seguinte, uma nova função de renderização de blocos. Entrega por módulos, cada um em uso antes do próximo.
+O projeto foi organizado usando um roadmap de funções, para que para cada versão tivéssemos um entregável útil ao cliente. Começamos com um website beta somente com conversões e passamos para os beta testers, em seguida fizemos todo o sistema de assinatura/pagamento, na segunda etapa (atual) o website está recebendo uma nova função de renderização de blocos.

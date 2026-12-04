@@ -1,6 +1,8 @@
 ---
-# Versão em INGLÊS de midega-intranet.md. Aqui fica só o texto em inglês (depois do segundo ---).
+# Versão em INGLÊS de midega-intranet.md. Aqui fica só o texto em inglês (depois do segundo ---)
+# e, se o nome mudar em inglês, a linha name:. Imagens, ordem, categorias e link
+# vêm de midega-intranet.md. Se este arquivo não existir, o site em inglês usa o texto em português.
 ---
-An internal system with two sides: a website where clients follow the data from the company's technical surveys in real time, and an internal team that enters new data. The extra challenge: field technicians don't always have internet access.
+Our challenge was to organize data from the company's technical surveys so that clients could view it in real time. Another challenge was that the technicians didn't always have internet access to send in the data they collected.
 
-The solution has two fronts, the web and a Windows app that works offline and only needs the internet when sending data to the server. An example of an internal system that replaces spreadsheets and manual handoffs with a single flow.
+nucleo came up with a two-pronged solution: web and a Windows app. We built a website where all users can interact: clients can access their data and the internal team can enter new data. And we designed the Windows app as a tool that works without an internet connection, which is only needed when the user sends new data to the server.

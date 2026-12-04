@@ -1,8 +1,8 @@
 ---
 name: INDA Intranet
-order: 20
-categories: [development, internal-system, intranet]
+order: 160
+categories: [development, intranet]
 thumb: assets/img/projects/inda-intranet-thumb.jpg
 image: assets/img/projects/inda-intranet.jpg
 ---
-Intranet para o INDA, em que os clientes recebem e trocam informações e avisos sobre crédito, pela web em uma plataforma simples e eficiente e também por e-mails disparados automaticamente. Um caso de sistema interno com automação de comunicação.
+Para o INDA criamos uma Intranet que permitisse os clientes comunicarem e receberem informações e avisos sobre crédito, através da própria web usando uma plataforma simples e eficiente, e também através de e-mails disparados automaticamente.

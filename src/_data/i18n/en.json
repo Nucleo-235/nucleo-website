@@ -1,152 +1,88 @@
 {
   "_comentario": "TEXTOS EM INGLÊS do site (página principal, /). O mesmo conjunto de chaves existe em pt.json (português). Edite só o texto entre aspas do lado direito; não mude os nomes da esquerda. Cada bloco corresponde a uma parte da página; o bloco \"script\" tem os textos usados por src/assets/main.js (portfolio e formulário), onde {email} é trocado pelo e-mail de contato. Projetos e pessoas NÃO ficam aqui (veja os arquivos .en.md em src/projects/ e src/people/).",
+
   "meta": {
     "_comentario": "Idioma da página, endereço, título da aba e descrições para Google e compartilhamento.",
     "htmlLang": "en",
     "ogLocale": "en_US",
     "url": "/",
-    "title": "Núcleo | Salesforce, AI agents and internal systems for SMBs",
-    "description": "Núcleo is a lean, AI-first studio led by Henrique Rangel that delivers Salesforce, AI agents and internal systems for growing companies, at a fixed scope and price.",
-    "shareDescription": "Salesforce, AI agents and internal systems for growing companies, at a fixed scope and price, delivered fast."
+    "title": "Nucleo - Creative Development",
+    "description": "Salesforce, websites, AI and custom software. This is how we see ourselves: app makers, artists, scientists, aspiring guitarists and drummers, technologists, anthropologists. We love to take a deep dive into your brand, swim through your numbers, and rethink your experience, or even your whole business, from the ground up. Because our thinking runs free, but it's ready to take on any challenge.",
+    "shareDescription": "Salesforce, websites, AI and custom software. This is how we see ourselves: app makers, artists, scientists, aspiring guitarists and drummers, technologists, anthropologists."
   },
+
   "langSwitch": {
     "_comentario": "Botão na barra superior que leva para a versão em PORTUGUÊS (por isso o texto está em português).",
     "to": "pt",
     "label": "PT",
     "title": "Versão em português"
   },
+
   "header": {
     "home": "Home",
-    "portfolio": "Past work",
+    "portfolio": "Portfolio",
     "allProjects": "All projects",
     "closePortfolio": "Close portfolio",
     "close": "Close",
     "openMenu": "Open menu",
     "menu": "Menu"
   },
-  "main": {
-    "title": "Salesforce, AI agents and internal systems for growing companies, at a fixed scope and price, delivered fast.",
-    "subtitle": "Núcleo is a lean, AI-first studio led by Henrique Rangel: 20+ years building software, 5 of them hands-on in Salesforce. AI speeds up the delivery, and a senior engineer validates every step. No hourly billing.",
-    "ctaPackages": "See packages",
-    "ctaTalk": "Talk to Henrique"
+
+  "menu": {
+    "ariaLabel": "Main menu",
+    "close": "Close",
+    "home": "Home",
+    "portfolio": "Portfolio",
+    "about": "About Us",
+    "contact": "Contact",
+    "facebook": "Nucleo on Facebook"
   },
+
+  "main": {
+    "title": "Creative Development",
+    "subtitle": "Salesforce, websites, AI and custom software",
+    "more": "About Us"
+  },
+
   "about": {
     "title": "Business first, technology as means",
-    "eyebrow": "How we work",
-    "lead": "Núcleo is a lean, AI-first studio.",
-    "text": "We use AI throughout delivery, and a senior engineer validates every step. We work with small and mid-sized companies of up to about 400 employees, in Brazil, Chile and abroad.",
-    "bullets": [
-      "Fixed scope and price, or milestones. Never hourly billing.",
-      "AI speeds up the work; a senior human validates every step.",
-      "SMBs of up to ~400 employees in Brazil, Chile and abroad.",
-      "50+ companies served since the first Núcleo, mostly by word of mouth and mostly with internal systems."
-    ]
+    "lead": "This is how we see ourselves:",
+    "text": "app makers, artists, scientists, aspiring guitarists and drummers, technologists, anthropologists. We love to take a deep dive into your brand, swim through your numbers, and rethink your experience, or even your whole business, from the ground up. Because our thinking runs free, but it's ready to take on any challenge."
   },
+
   "whatWeDo": {
-    "title": "Packages",
-    "salesforce": {
-      "title": "Salesforce",
-      "alt": "Illustration of a web page, representing Salesforce portals and CRM",
-      "text": "CRM, health checks and customer portals on Salesforce, each with a fixed scope and price.",
-      "links": [
-        {
-          "label": "CRM in 10 days",
-          "url": "/salesforce/crm-in-10-days/"
-        },
-        {
-          "label": "Health check",
-          "url": "/salesforce/diagnostic/"
-        },
-        {
-          "label": "Experience Cloud portals",
-          "url": "/salesforce/experience-cloud/"
-        }
-      ]
-    },
-    "ai": {
-      "title": "AI agents & automation",
-      "alt": "Illustration of a phone with a cube, representing an AI agent in production",
-      "text": "One use case, one agent in production, with human validation and a success metric defined up front.",
-      "links": [
-        {
-          "label": "See the AI agents package",
-          "url": "/ai-agents/"
-        }
-      ]
-    },
-    "systems": {
-      "title": "Internal systems",
-      "alt": "Illustration of a management system",
-      "text": "Custom internal systems and web apps that retire the spreadsheet, delivered in modules at a fixed price.",
-      "links": [
-        {
-          "label": "See the internal systems package",
-          "url": "/internal-systems/"
-        }
-      ]
-    },
-    "seeOurWork": "See past work"
+    "websitesTitle": "Websites",
+    "websitesText": "We build websites on ready-made themes or with fully custom designs, tailored to each client.",
+    "appsTitle": "Apps",
+    "appsText": "We turn ideas into apps, working side by side with you for the best results.",
+    "systemsTitle": "Systems",
+    "systemsText": "If you need to get your business organized, you've come to the right place. We build management systems, intranets and admin dashboards. Let's talk.",
+    "seeOurWork": "See our work",
+    "ourPortfolio": "Our Portfolio"
   },
+
   "people": {
-    "title": "Who leads",
-    "role": "Founder",
-    "photoAlt": "Photo of Henrique Rangel"
+    "title": "People",
+    "next": "Next person"
   },
+
   "contact": {
-    "_comentario": "projectTypes: lista de {value,label} (os values são fixos). budgets e companySizes: um texto por item.",
+    "_comentario": "projectTypes e budgets: uma opção por item da lista (apague ou acrescente itens entre aspas, separados por vírgula).",
     "title": "Contact",
     "name": "Your Name",
     "email": "Your Email",
-    "projectType": "Your project is...",
-    "projectTypes": [
-      {
-        "value": "crm-10-days",
-        "label": "CRM in 10 days"
-      },
-      {
-        "value": "salesforce-diagnostic",
-        "label": "Salesforce health check"
-      },
-      {
-        "value": "experience-cloud",
-        "label": "Experience Cloud portal"
-      },
-      {
-        "value": "ai-agent",
-        "label": "AI agent / automation"
-      },
-      {
-        "value": "internal-system",
-        "label": "Internal system / web app"
-      },
-      {
-        "value": "other",
-        "label": "Other"
-      }
-    ],
+    "projectType": "Your Project Is...",
+    "projectTypes": ["Salesforce", "AI Agent", "Automations", "Website", "App", "Dashboard", "Intranet", "Other"],
     "budget": "What's your budget?",
-    "budgets": [
-      "Up to US$2k",
-      "US$2k–5k",
-      "US$5k–10k",
-      "Over US$10k"
-    ],
+    "budgets": ["Up to US$1,000", "US$1,000–3,000", "US$3,000–6,000", "Over US$6,000"],
     "message": "Your Message",
-    "submit": "Send",
-    "companySize": "Company size (optional)",
-    "companySizes": [
-      "1–20",
-      "21–100",
-      "101–400",
-      "400+"
-    ],
-    "scheduleLabel": "Book a call",
-    "orText": "Prefer to talk live?"
+    "submit": "Send"
   },
+
   "portfolio": {
     "ariaLabel": "Portfolio",
     "emptyTitle": "Coming soon",
-    "emptyText": "We're putting our past work together. In the meantime,",
+    "emptyText": "We're putting our portfolio together. In the meantime,",
     "emptyLink": "get in touch",
     "emptyAfter": "!",
     "previous": "Previous",
@@ -154,12 +90,14 @@
     "next": "Next",
     "nextProject": "Next project"
   },
+
   "footer": {
     "backToTop": "Back to top"
   },
+
   "script": {
     "viewProject": "View project",
-    "mailSubject": "Núcleo: new inquiry",
+    "mailSubject": "Website inquiry",
     "mailName": "Name",
     "mailEmail": "Email",
     "mailProject": "Project",
@@ -168,40 +106,5 @@
     "sending": "Sending...",
     "sent": "Message sent! Thanks, we'll be in touch soon.",
     "error": "We couldn't send your message right now. Please try again or email us at {email}."
-  },
-  "menu": {
-    "ariaLabel": "Main menu",
-    "close": "Close",
-    "home": "Home",
-    "offers": "Packages",
-    "portfolio": "Past work",
-    "about": "How we work",
-    "contact": "Contact",
-    "packagesTitle": "Packages",
-    "packages": [
-      {
-        "label": "CRM in 10 days",
-        "url": "/salesforce/crm-in-10-days/"
-      },
-      {
-        "label": "Salesforce health check",
-        "url": "/salesforce/diagnostic/"
-      },
-      {
-        "label": "Experience Cloud portals",
-        "url": "/salesforce/experience-cloud/"
-      },
-      {
-        "label": "AI agents",
-        "url": "/ai-agents/"
-      },
-      {
-        "label": "Internal systems",
-        "url": "/internal-systems/"
-      }
-    ],
-    "linkedin": "Núcleo on LinkedIn",
-    "malt": "Núcleo on Malt",
-    "upwork": "Núcleo on Upwork"
   }
 }

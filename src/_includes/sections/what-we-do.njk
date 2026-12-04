@@ -1,55 +1,46 @@
 {#
-  SEÇÃO PACOTES (id "offers"): 3 cartões que levam às páginas dos pacotes.
-  Textos: bloco "whatWeDo" de src/_data/i18n/<idioma>.json (os links também ficam lá).
+  SEÇÃO O QUE FAZEMOS: cartões que abrem o portfolio.
+  Textos: bloco "whatWeDo" de src/_data/i18n/en.json (inglês) e pt.json (português).
+  Cada cartão é um <li class="product ...">...</li>. Para tirar um cartão, apague o <li> inteiro.
+  Para tirar a seção, apague a linha dela em src/index.njk.
 #}
-    <section id="offers">
+    <section id="what_we_do">
       <div class="content">
-        <ul class="offer-list">
-          <li class="product salesforce">
-            <div class="product-container">
+        <ul>
+          <li class="product websites">
+            <a class="open-portfolio product-container" href="#portfolio">
               <div class="title">
-                <img src="/assets/img/what_we_do/site.png" alt="{{ t.whatWeDo.salesforce.alt }}" width="71" height="54">
-                <h3>{{ t.whatWeDo.salesforce.title }}</h3>
+                <img src="/assets/img/what_we_do/site.png" alt="" width="71" height="54">
+                <h3>{{ t.whatWeDo.websitesTitle }}</h3>
               </div>
-              <div class="text"><p>{{ t.whatWeDo.salesforce.text }}</p></div>
-              <ul class="pkg-links">
-{%- for link in t.whatWeDo.salesforce.links %}
-                <li><a href="{{ link.url }}">{{ link.label }}</a></li>
-{%- endfor %}
-              </ul>
-            </div>
+              <div class="text"><p>{{ t.whatWeDo.websitesText }}</p></div>
+            </a>
+            <div class="actions"><a class="open-portfolio" href="#portfolio">{{ t.whatWeDo.seeOurWork }}</a></div>
           </li>
-          <li class="product ai">
-            <div class="product-container">
+          <li class="product mobile_apps">
+            <a class="open-portfolio product-container" href="#portfolio">
               <div class="title">
-                <img src="/assets/img/what_we_do/mobile.png" alt="{{ t.whatWeDo.ai.alt }}" width="33" height="54">
-                <h3>{{ t.whatWeDo.ai.title }}</h3>
+                <img src="/assets/img/what_we_do/mobile.png" alt="" width="33" height="54">
+                <h3>{{ t.whatWeDo.appsTitle }}</h3>
               </div>
-              <div class="text"><p>{{ t.whatWeDo.ai.text }}</p></div>
-              <ul class="pkg-links">
-{%- for link in t.whatWeDo.ai.links %}
-                <li><a href="{{ link.url }}">{{ link.label }}</a></li>
-{%- endfor %}
-              </ul>
-            </div>
+              <div class="text"><p>{{ t.whatWeDo.appsText }}</p></div>
+            </a>
+            <div class="actions"><a class="open-portfolio" href="#portfolio">{{ t.whatWeDo.seeOurWork }}</a></div>
           </li>
           <li class="product systems">
-            <div class="product-container">
+            <a class="open-portfolio product-container" href="#portfolio">
               <div class="title">
-                <img src="/assets/img/what_we_do/sistema.png" alt="{{ t.whatWeDo.systems.alt }}" width="61" height="54">
-                <h3>{{ t.whatWeDo.systems.title }}</h3>
+                <img src="/assets/img/what_we_do/sistema.png" alt="" width="61" height="54">
+                <h3>{{ t.whatWeDo.systemsTitle }}</h3>
               </div>
-              <div class="text"><p>{{ t.whatWeDo.systems.text }}</p></div>
-              <ul class="pkg-links">
-{%- for link in t.whatWeDo.systems.links %}
-                <li><a href="{{ link.url }}">{{ link.label }}</a></li>
-{%- endfor %}
-              </ul>
-            </div>
+              <div class="text"><p>{{ t.whatWeDo.systemsText }}</p></div>
+            </a>
+            <div class="actions"><a class="open-portfolio" href="#portfolio">{{ t.whatWeDo.seeOurWork }}</a></div>
           </li>
           <li class="more">
             <div class="more-container">
-              <div class="actions"><a class="open-portfolio" href="#portfolio">{{ t.whatWeDo.seeOurWork }}</a></div>
+              <a class="open-portfolio" href="#portfolio"><img src="/assets/img/icon-plus.svg" alt="" width="44" height="44"></a>
+              <div class="actions"><a class="open-portfolio" href="#portfolio">{{ t.whatWeDo.ourPortfolio }}</a></div>
             </div>
           </li>
         </ul>
