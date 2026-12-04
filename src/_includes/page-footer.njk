@@ -3,7 +3,7 @@
   preenchidos em src/_data/site.json (social.*, scheduleUrl).
 #}
   <footer class="page-footer">
-    <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    <p><a href="mailto:{{ site.email }}" data-track="email" data-loc="footer">{{ site.email }}</a></p>
     {%- set hasSocial = site.social.linkedin or site.social.malt or site.social.upwork %}
     {%- if hasSocial %}
     <ul class="page-social">
@@ -13,7 +13,8 @@
     </ul>
     {%- endif %}
     {%- if site.scheduleUrl %}
-    <p><a class="page-button page-button-secondary" href="{{ site.scheduleUrl }}" rel="noopener" target="_blank">{{ 'Book a call' if lang == 'en' else 'Agendar conversa' }}</a></p>
+    <p><a class="page-button page-button-secondary" href="{{ site.scheduleUrl }}" rel="noopener" target="_blank" data-track="schedule" data-loc="footer">{{ 'Book a call' if lang == 'en' else 'Agendar conversa' }}</a></p>
     {%- endif %}
+    <p class="page-cookies"><a href="#" data-consent-open>{{ 'Cookie settings' if lang == 'en' else 'Preferências de cookies' }}</a></p>
     <p class="page-copy">&copy; Núcleo</p>
   </footer>

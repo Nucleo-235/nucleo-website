@@ -39,14 +39,100 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="/assets/img/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
-{%- if site.gaMeasurementId %}
 
-  <!-- Google Analytics 4 (só aparece se gaMeasurementId estiver preenchido em site.json) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.gaMeasurementId }}"></script>
+  <!-- Consentimento (LGPD) e Google Analytics 4.
+       O gtag.js só é baixado depois que o visitante aceita (Consent Mode v2, modo básico).
+       gaMeasurementId vem de src/_data/site.json; vazio = nada é carregado. -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', '{{ site.gaMeasurementId }}');
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+    (function () {
+      var GA_ID = '{{ site.gaMeasurementId }}';
+      var KEY = 'nucleo_consent';
+      var loaded = false;
+      var granted = false;
+
+      function store(kind, key, value) {
+        try {
+          var area = kind === 'session' ? window.sessionStorage : window.localStorage;
+          if (value === undefined) return area.getItem(key);
+          area.setItem(key, value);
+        } catch (e) {}
+        return null;
+      }
+
+      window.nucleoLoadGA = function () {
+        if (!GA_ID || loaded) return;
+        loaded = true;
+        granted = true;
+        var debug = {};
+        if (/[?&]ga_debug=1(&|$)/.test(location.search)) store('session', 'nucleo_ga_debug', '1');
+        if (store('session', 'nucleo_ga_debug') === '1') debug = { debug_mode: true };
+        gtag('consent', 'update', { analytics_storage: 'granted' });
+        gtag('js', new Date());
+        gtag('config', GA_ID, debug);
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
+        document.head.appendChild(script);
+      };
+
+      window.nucleoConsent = function (choice) {
+        if (choice !== 'granted' && choice !== 'denied') return;
+        store('local', KEY, choice);
+        if (choice === 'granted') {
+          granted = true;
+          window.nucleoLoadGA();
+        } else {
+          granted = false;
+          if (loaded) gtag('consent', 'update', { analytics_storage: 'denied' });
+        }
+        try { document.dispatchEvent(new CustomEvent('nucleo:consent', { detail: { choice: choice } })); } catch (e) {}
+      };
+
+      window.nucleoTrack = function (name, params) {
+        try {
+          if (!loaded || !granted || !name) return;
+          var data = {};
+          Object.keys(params || {}).forEach(function (k) {
+            var v = params[k];
+            if (v === '' || v === undefined || v === null) return;
+            data[k] = v;
+          });
+          data.site_lang = (document.documentElement.lang || '').indexOf('pt') === 0 ? 'pt' : 'en';
+          data.page_type = document.body && document.body.classList.contains('inner-page') ? 'package' : 'home';
+          gtag('event', name, data);
+        } catch (e) {}
+      };
+
+      // Origem do visitante no primeiro toque da sessão (vai só para campos ocultos de formulário, não para o GA)
+      window.nucleoAttribution = function () {
+        var KEY_ATTR = 'nucleo_attr';
+        try {
+          var saved = store('session', KEY_ATTR);
+          if (saved) return JSON.parse(saved);
+        } catch (e) {}
+        var q = new URLSearchParams(location.search);
+        var ref = '';
+        try {
+          if (document.referrer && new URL(document.referrer).host !== location.host) ref = document.referrer;
+        } catch (e) {}
+        var attr = {
+          utm_source: q.get('utm_source') || '',
+          utm_medium: q.get('utm_medium') || '',
+          utm_campaign: q.get('utm_campaign') || '',
+          utm_term: q.get('utm_term') || '',
+          utm_content: q.get('utm_content') || '',
+          landing_page: location.pathname + location.search,
+          referrer: ref,
+          interest_param: q.get('interest') || ''
+        };
+        try { store('session', KEY_ATTR, JSON.stringify(attr)); } catch (e) {}
+        return attr;
+      };
+      window.nucleoAttribution();
+
+      if (store('local', KEY) === 'granted') window.nucleoLoadGA();
+    })();
   </script>
-{%- endif %}

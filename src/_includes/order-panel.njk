@@ -1,0 +1,65 @@
+{#
+  PAINEL DE PEDIDO (dialog nativo) das páginas de pacote. Aberto por qualquer link com [data-order]
+  (src/assets/order.js). Sem JS, os links levam ao formulário da home (?interest=&tier=).
+  Textos: UI em src/_data/packages.js. Envio: Formspree (site.formEndpoint).
+#}
+{%- set first = pkg.orderItems | first -%}
+{%- set orderStrings = {
+  success: ui.success,
+  error: ui.error,
+  sending: ui.sending,
+  subjectPrefix: ui.subjectPrefix
+} -%}
+<dialog id="order-panel" class="order-panel" aria-labelledby="order-panel-title">
+  <div class="order-panel-inner">
+    <div class="order-panel-head">
+      <h2 id="order-panel-title">{{ ui.panelTitle }} <span data-order-label>{{ first.label }}</span></h2>
+      <button type="button" class="order-close" data-order-close aria-label="{{ ui.close }}">&times;</button>
+    </div>
+    <form id="order-form" method="post" action="mailto:{{ site.email }}" data-endpoint="{{ site.formEndpoint }}" data-email="{{ site.email }}" data-item="{{ pkg.interest }}" data-package="{{ pkg.title }}" data-default-tier="{{ pkg.defaultTier }}">
+      {%- if pkg.orderItems.length > 1 %}
+      <fieldset class="order-choices">
+        <legend>{{ ui.choose }}</legend>
+        {%- for it in pkg.orderItems %}
+        <label class="order-choice">
+          <input type="radio" name="tier" value="{{ it.tier }}" data-value="{{ it.value }}" data-currency="{{ it.currency }}" data-label="{{ it.label }}" data-price="{{ it.price }}" data-url="{{ it.url }}"{% if it.tier == pkg.defaultTier %} checked{% endif %}>
+          <span class="order-choice-text"><span>{{ it.label }}</span><span class="order-choice-price">{{ it.price }}</span></span>
+        </label>
+        {%- endfor %}
+      </fieldset>
+      {%- else %}
+      <input type="hidden" name="tier" value="{{ first.tier }}" data-value="{{ first.value }}" data-currency="{{ first.currency }}" data-label="{{ first.label }}" data-price="{{ first.price }}" data-url="{{ first.url }}">
+      {%- endif %}
+      <div class="form-group">
+        <label for="order-name">{{ ui.yourName }}</label>
+        <input id="order-name" name="name" type="text" required autocomplete="name">
+      </div>
+      <div class="form-group">
+        <label for="order-email">{{ ui.yourEmail }}</label>
+        <input id="order-email" name="email" type="email" required autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label for="order-message">{{ ui.message }}</label>
+        <textarea id="order-message" name="message" rows="3"></textarea>
+      </div>
+      <input type="hidden" name="item_id" value="{{ pkg.interest }}">
+      <input type="hidden" name="package" value="{{ pkg.title }}">
+      <input type="hidden" name="lang" value="{{ lang }}">
+      <input type="hidden" name="page" value="{{ pkg.url }}">
+      <input type="hidden" name="utm_source" value="">
+      <input type="hidden" name="utm_medium" value="">
+      <input type="hidden" name="utm_campaign" value="">
+      <input type="hidden" name="utm_term" value="">
+      <input type="hidden" name="utm_content" value="">
+      <input type="hidden" name="landing_page" value="">
+      <input type="hidden" name="referrer" value="">
+      <button type="submit" class="page-button order-submit" data-label="{{ ui.send }}">{{ ui.send }}</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+    {%- if site.scheduleUrl %}
+    <p class="order-schedule-wrap"><a class="order-schedule" href="{{ site.scheduleUrl }}" target="_blank" rel="noopener" data-track="schedule" data-item="{{ pkg.interest }}" data-loc="order_panel">{{ ui.schedule }}</a></p>
+    {%- endif %}
+  </div>
+  <script type="application/json" id="order-strings">{{ orderStrings | dump | safe }}</script>
+</dialog>
+<script src="/assets/order.js" defer></script>

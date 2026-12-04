@@ -9,7 +9,7 @@
     <a class="page-logo" href="{{ home }}" title="{{ 'Home' if lang == 'en' else 'Início' }}"><img src="/assets/img/logo-header.png" alt="Núcleo" width="34" height="34"></a>
     <nav class="page-nav" aria-label="{{ 'Main' if lang == 'en' else 'Principal' }}">
       <a href="{{ home }}#offers">{{ 'Packages' if lang == 'en' else 'Pacotes' }}</a>
-      <a href="{{ home }}#contact">{{ 'Contact' if lang == 'en' else 'Contato' }}</a>
+      <a href="{{ home }}#contact" data-track="cta" data-item="{{ pkg.interest if pkg else '' }}" data-tier="none" data-loc="nav">{{ 'Contact' if lang == 'en' else 'Contato' }}</a>
       <a class="page-lang" href="{{ otherUrl }}" hreflang="{{ 'pt' if lang == 'en' else 'en' }}" lang="{{ 'pt' if lang == 'en' else 'en' }}" title="{{ 'Versão em português' if lang == 'en' else 'English version' }}">{{ 'PT' if lang == 'en' else 'EN' }}</a>
     </nav>
   </header>

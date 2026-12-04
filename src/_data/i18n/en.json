@@ -51,15 +51,18 @@
       "links": [
         {
           "label": "CRM in 10 days",
-          "url": "/salesforce/crm-in-10-days/"
+          "url": "/salesforce/crm-in-10-days/",
+          "interest": "crm-10-days"
         },
         {
           "label": "Health check",
-          "url": "/salesforce/diagnostic/"
+          "url": "/salesforce/diagnostic/",
+          "interest": "salesforce-diagnostic"
         },
         {
           "label": "Experience Cloud portals",
-          "url": "/salesforce/experience-cloud/"
+          "url": "/salesforce/experience-cloud/",
+          "interest": "experience-cloud"
         }
       ]
     },
@@ -70,7 +73,8 @@
       "links": [
         {
           "label": "See the AI agents package",
-          "url": "/ai-agents/"
+          "url": "/ai-agents/",
+          "interest": "ai-agent"
         }
       ]
     },
@@ -81,7 +85,8 @@
       "links": [
         {
           "label": "See the internal systems package",
-          "url": "/internal-systems/"
+          "url": "/internal-systems/",
+          "interest": "internal-system"
         }
       ]
     },
@@ -124,7 +129,7 @@
         "label": "Other"
       }
     ],
-    "budget": "What's your budget?",
+    "budget": "What's your budget? (optional)",
     "budgets": [
       "Up to US$2k",
       "US$2k–5k",
