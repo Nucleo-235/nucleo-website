@@ -1,84 +1,148 @@
 {
   "_comentario": "TEXTOS EM PORTUGUÊS do site (página /pt/). O mesmo conjunto de chaves existe em en.json (inglês). Edite só o texto entre aspas do lado direito; não mude os nomes da esquerda. Cada bloco corresponde a uma parte da página; o bloco \"script\" tem os textos usados por src/assets/main.js (portfolio e formulário), onde {email} é trocado pelo e-mail de contato. Projetos e pessoas NÃO ficam aqui (veja src/projects/ e src/people/).",
-
   "meta": {
     "_comentario": "Idioma da página, endereço, título da aba e descrições para Google e compartilhamento.",
     "htmlLang": "pt-BR",
     "ogLocale": "pt_BR",
     "url": "/pt/",
-    "title": "Nucleo - Creative Development",
-    "description": "Salesforce, sites, IA e sistemas. É assim como nos vemos: fabricantes de aplicativos, artistas, cientistas, aspirantes a guitarristas e bateristas, tecnólogos, antropólogos. Nós gostamos de dar um mergulho profundo em sua marca, nadar ao redor de seus números, repensar sua experiência ou até seu negócio do zero. Porque nosso pensamento é livre, mas preparado para enfrentar qualquer desafio.",
-    "shareDescription": "Salesforce, sites, IA e sistemas. É assim como nos vemos: fabricantes de aplicativos, artistas, cientistas, aspirantes a guitarristas e bateristas, tecnólogos, antropólogos."
+    "title": "Núcleo | Salesforce, agentes de IA e sistemas internos para PMEs",
+    "description": "A Núcleo é um estúdio enxuto e AI-first, conduzido por Henrique Rangel, que entrega Salesforce, agentes de IA e sistemas internos para PMEs, com escopo e preço fechados.",
+    "shareDescription": "Salesforce, agentes de IA e sistemas internos para PMEs, com escopo e preço fechados e entrega rápida."
   },
-
   "langSwitch": {
     "_comentario": "Botão na barra superior que leva para a versão em INGLÊS (por isso o texto está em inglês).",
     "to": "en",
     "label": "EN",
     "title": "English version"
   },
-
   "header": {
     "home": "Início",
-    "portfolio": "Portfolio",
+    "portfolio": "Cases",
     "allProjects": "Todos os projetos",
     "closePortfolio": "Fechar portfolio",
     "close": "Fechar",
     "openMenu": "Abrir menu",
     "menu": "Menu"
   },
-
-  "menu": {
-    "ariaLabel": "Menu principal",
-    "close": "Fechar",
-    "home": "Home",
-    "portfolio": "Portfolio",
-    "about": "Quem Somos",
-    "contact": "Contato",
-    "facebook": "Facebook da Nucleo"
-  },
-
   "main": {
-    "title": "Creative Development",
-    "subtitle": "Salesforce, sites, IA e sistemas",
-    "more": "Quem Somos"
+    "title": "Salesforce, agentes de IA e sistemas internos para PMEs, com escopo e preço fechados e entrega rápida.",
+    "subtitle": "A Núcleo é um estúdio enxuto e AI-first, conduzido por Henrique Rangel: mais de 20 anos em software, 5 deles hands-on em Salesforce. A IA acelera a entrega e um engenheiro sênior valida cada etapa. Nada de cobrança por hora.",
+    "ctaPackages": "Ver pacotes",
+    "ctaTalk": "Falar com o Henrique"
   },
-
   "about": {
     "title": "Negócio primeiro, tecnologia como meio",
-    "lead": "É assim como nos vemos:",
-    "text": "fabricantes de aplicativos, artistas, cientistas, aspirantes a guitarristas e bateristas, tecnólogos, antropólogos. Nós gostamos de dar um mergulho profundo em sua marca, nadar ao redor de seus números, repensar sua experiência ou até seu negócio do zero. Porque nosso pensamento é livre, mas preparado para enfrentar qualquer desafio."
+    "eyebrow": "Como trabalhamos",
+    "lead": "A Núcleo é um estúdio enxuto e AI-first.",
+    "text": "Usamos IA em toda a entrega, e um engenheiro sênior valida cada etapa. Trabalhamos com pequenas e médias empresas de até cerca de 400 funcionários, no Brasil, no Chile e no exterior.",
+    "bullets": [
+      "Escopo e preço fechados, ou por marcos. Nunca cobrança por hora.",
+      "A IA acelera o trabalho; um humano sênior valida cada etapa.",
+      "PMEs de até ~400 funcionários no Brasil, no Chile e no exterior.",
+      "Mais de 50 empresas atendidas desde a primeira Núcleo, em sua maioria por indicação e com sistemas internos."
+    ]
   },
-
   "whatWeDo": {
-    "websitesTitle": "Websites",
-    "websitesText": "Criamos websites baseados em temas prontos ou com design personalizado, de acordo com cada cliente.",
-    "appsTitle": "Aplicativos",
-    "appsText": "Desenvolvemos ideias em aplicativos, sempre junto com você para melhores resultados.",
-    "systemsTitle": "Sistemas",
-    "systemsText": "Se precisa organizar seu negócio, chegou no lugar certo. Fazemos sistemas de controle, intranets, painéis de administração. Fale com a gente.",
-    "seeOurWork": "Veja nosso trabalho",
-    "ourPortfolio": "Nosso Portfolio"
+    "title": "Pacotes",
+    "salesforce": {
+      "title": "Salesforce",
+      "alt": "Ilustração de uma página web, representando CRM e portais Salesforce",
+      "text": "CRM, diagnóstico e portais de clientes em Salesforce, cada um com escopo e preço fechados.",
+      "links": [
+        {
+          "label": "CRM em 10 dias",
+          "url": "/pt/salesforce/crm-em-10-dias/"
+        },
+        {
+          "label": "Diagnóstico",
+          "url": "/pt/salesforce/diagnostico/"
+        },
+        {
+          "label": "Portais Experience Cloud",
+          "url": "/pt/salesforce/experience-cloud/"
+        }
+      ]
+    },
+    "ai": {
+      "title": "Agentes de IA e automação",
+      "alt": "Ilustração de um celular com um cubo, representando um agente de IA em produção",
+      "text": "Um caso de uso, um agente em produção, com validação humana e uma métrica de sucesso definida no início.",
+      "links": [
+        {
+          "label": "Ver o pacote de agentes de IA",
+          "url": "/pt/agentes-de-ia/"
+        }
+      ]
+    },
+    "systems": {
+      "title": "Sistemas internos",
+      "alt": "Ilustração de um sistema de gestão",
+      "text": "Sistemas internos e web apps sob medida que aposentam a planilha, entregues em módulos com preço fechado.",
+      "links": [
+        {
+          "label": "Ver o pacote de sistemas internos",
+          "url": "/pt/sistemas-internos/"
+        }
+      ]
+    },
+    "seeOurWork": "Ver cases"
   },
-
   "people": {
-    "title": "Pessoas",
-    "next": "Próxima pessoa"
+    "title": "Quem conduz",
+    "role": "Fundador",
+    "photoAlt": "Foto de Henrique Rangel"
   },
-
   "contact": {
-    "_comentario": "projectTypes e budgets: uma opção por item da lista (apague ou acrescente itens entre aspas, separados por vírgula).",
+    "_comentario": "projectTypes: lista de {value,label} (os values são fixos). budgets e companySizes: um texto por item.",
     "title": "Contato",
     "name": "Seu Nome",
     "email": "Seu E-mail",
-    "projectType": "Seu Projeto é um ...",
-    "projectTypes": ["Salesforce", "Agente de IA", "Automações", "Site", "App", "Dashboard", "Intranet", "Outro"],
+    "projectType": "Seu projeto é...",
+    "projectTypes": [
+      {
+        "value": "crm-10-days",
+        "label": "CRM em 10 dias"
+      },
+      {
+        "value": "salesforce-diagnostic",
+        "label": "Diagnóstico Salesforce"
+      },
+      {
+        "value": "experience-cloud",
+        "label": "Portal Experience Cloud"
+      },
+      {
+        "value": "ai-agent",
+        "label": "Agente de IA / automação"
+      },
+      {
+        "value": "internal-system",
+        "label": "Sistema interno / web app"
+      },
+      {
+        "value": "other",
+        "label": "Outro"
+      }
+    ],
     "budget": "Quanto deseja investir?",
-    "budgets": ["Até US$ 1.000", "De US$ 1.000 a US$ 3.000", "De US$ 3.000 a US$ 6.000", "Acima de US$ 6.000"],
+    "budgets": [
+      "Até R$ 8 mil",
+      "R$ 8–15 mil",
+      "R$ 15–30 mil",
+      "Acima de R$ 30 mil"
+    ],
     "message": "Sua Mensagem",
-    "submit": "Enviar"
+    "submit": "Enviar",
+    "companySize": "Tamanho da empresa (opcional)",
+    "companySizes": [
+      "1–20",
+      "21–100",
+      "101–400",
+      "400+"
+    ],
+    "scheduleLabel": "Agendar conversa",
+    "orText": "Prefere conversar ao vivo?"
   },
-
   "portfolio": {
     "ariaLabel": "Portfolio",
     "emptyTitle": "Em breve",
@@ -90,14 +154,12 @@
     "next": "Próximo",
     "nextProject": "Próximo projeto"
   },
-
   "footer": {
     "backToTop": "Voltar ao topo"
   },
-
   "script": {
     "viewProject": "Ver projeto",
-    "mailSubject": "Contato pelo site",
+    "mailSubject": "Núcleo: novo contato",
     "mailName": "Nome",
     "mailEmail": "E-mail",
     "mailProject": "Projeto",
@@ -106,5 +168,40 @@
     "sending": "Enviando...",
     "sent": "Mensagem enviada! Obrigado, logo entraremos em contato.",
     "error": "Não foi possível enviar agora. Tente de novo ou escreva para {email}."
+  },
+  "menu": {
+    "ariaLabel": "Menu principal",
+    "close": "Fechar",
+    "home": "Início",
+    "offers": "Pacotes",
+    "portfolio": "Cases",
+    "about": "Como trabalhamos",
+    "contact": "Contato",
+    "packagesTitle": "Pacotes",
+    "packages": [
+      {
+        "label": "CRM em 10 dias",
+        "url": "/pt/salesforce/crm-em-10-dias/"
+      },
+      {
+        "label": "Diagnóstico Salesforce",
+        "url": "/pt/salesforce/diagnostico/"
+      },
+      {
+        "label": "Portais Experience Cloud",
+        "url": "/pt/salesforce/experience-cloud/"
+      },
+      {
+        "label": "Agentes de IA",
+        "url": "/pt/agentes-de-ia/"
+      },
+      {
+        "label": "Sistemas internos",
+        "url": "/pt/sistemas-internos/"
+      }
+    ],
+    "linkedin": "Núcleo no LinkedIn",
+    "malt": "Núcleo no Malt",
+    "upwork": "Núcleo no Upwork"
   }
 }

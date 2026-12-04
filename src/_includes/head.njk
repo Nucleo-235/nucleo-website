@@ -1,0 +1,52 @@
+{#
+  <HEAD> COMPARTILHADO (página inicial e páginas internas).
+  Espera: "lang" (en/pt) e "t" (= i18n[lang]) definidos pelo layout que inclui este arquivo.
+  Título e descrição podem ser trocados por página com "metaTitle" / "metaDescription"
+  (front matter ou dados); sem isso usa o bloco "meta" de src/_data/i18n/<idioma>.json.
+#}
+{%- set pageTitle = metaTitle or t.meta.title -%}
+{%- set pageDescription = metaDescription or t.meta.description -%}
+{%- set shareDescription = metaDescription or t.meta.shareDescription -%}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ pageDescription }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+
+  <!-- Versões em outros idiomas (para o Google). x-default = versão em inglês. -->
+{%- if pkg and pkg.url %}
+  <link rel="alternate" hreflang="{{ 'pt-BR' if lang == 'pt' else 'en' }}" href="{{ site.url }}{{ pkg.url }}">
+  <link rel="alternate" hreflang="{{ 'pt-BR' if lang == 'en' else 'en' }}" href="{{ site.url }}{{ pkg.counterpart }}">
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ pkg.url if lang == 'en' else pkg.counterpart }}">
+{%- else %}
+  <link rel="alternate" hreflang="{{ i18n.en.meta.htmlLang }}" href="{{ site.url }}{{ i18n.en.meta.url }}">
+  <link rel="alternate" hreflang="{{ i18n.pt.meta.htmlLang }}" href="{{ site.url }}{{ i18n.pt.meta.url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ i18n.en.meta.url }}">
+{%- endif %}
+
+  <!-- Open Graph (Facebook, WhatsApp, LinkedIn...) e Twitter -->
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:locale" content="{{ t.meta.ogLocale }}">
+  <meta property="og:image" content="{{ site.url }}{{ site.shareImage }}">
+  <meta property="og:description" content="{{ shareDescription }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ pageTitle }}">
+  <meta name="twitter:description" content="{{ shareDescription }}">
+  <meta name="twitter:image" content="{{ site.url }}{{ site.shareImage }}">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/img/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+{%- if site.gaMeasurementId %}
+
+  <!-- Google Analytics 4 (só aparece se gaMeasurementId estiver preenchido em site.json) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.gaMeasurementId }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '{{ site.gaMeasurementId }}');
+  </script>
+{%- endif %}

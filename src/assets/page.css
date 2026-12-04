@@ -1,0 +1,98 @@
+/* =========================================================
+   Núcleo - páginas internas (pacotes). Carregado depois de style.css e usa as
+   mesmas variáveis de cor e fonte (:root em style.css). Mobile primeiro.
+   ========================================================= */
+
+body.inner-page { padding-top: 0; background: var(--white); color: #333; }
+.inner-page a { color: var(--blue-greenish); }
+
+/* cabeçalho */
+.page-header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  height: var(--header-height); padding: 0 var(--side);
+  background: var(--bg-header);
+}
+.page-header a { color: var(--text-white); text-decoration: none; }
+.page-logo img { display: block; }
+.page-nav { display: flex; align-items: center; gap: 18px; font-family: var(--font-title); letter-spacing: 2px; font-size: 20px; }
+.page-nav a:hover, .page-nav a:focus-visible { color: var(--yellow); }
+.page-nav .page-lang { border: 1px solid var(--text-white); padding: 0 8px; border-radius: 3px; }
+
+/* conteúdo */
+.page-main { max-width: 900px; margin: 0 auto; padding: 32px var(--side) 48px; }
+@media (min-width: 740px) { .page-main { padding-top: 56px; } }
+.package h1 {
+  font-family: var(--font-title); font-weight: 400; letter-spacing: 3px;
+  font-size: 40px; line-height: 1.05; margin: 0 0 16px; color: var(--bg-header);
+}
+@media (min-width: 740px) { .package h1 { font-size: 64px; } }
+.package h2 {
+  font-family: var(--font-title); font-weight: 400; letter-spacing: 3px;
+  font-size: 28px; margin: 0 0 12px; color: var(--green);
+}
+.package-summary { font-size: 18px; line-height: 1.55; margin: 0 0 20px; }
+.package-block, .package-cta { margin-top: 40px; }
+.package-block ul, .package-block ol { padding-left: 20px; margin: 0; }
+.package-block li { margin-bottom: 8px; }
+.package-delivery { font-size: 14px; color: var(--gray); margin: 12px 0 0; }
+
+/* botões */
+.package-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+.page-button, .inner-page a.page-button {
+  display: inline-block; padding: 13px 24px; border-radius: 3px;
+  background: var(--button-blue); color: var(--white); text-decoration: none;
+  font-family: var(--font-title); font-size: 22px; letter-spacing: 2px; line-height: 1.2;
+}
+.page-button:hover, .page-button:focus-visible { background: var(--green); }
+.inner-page a.page-button-secondary, .page-button-secondary {
+  background: transparent; color: var(--bg-header); border: 2px solid var(--bg-header);
+}
+.page-button-secondary:hover, .page-button-secondary:focus-visible { background: var(--bg-header); color: var(--white); }
+
+/* níveis do CRM */
+.tiers { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 800px) { .tiers { grid-template-columns: repeat(3, 1fr); } }
+.tier {
+  position: relative; border: 1px solid var(--gray-light); border-radius: 4px; padding: 20px;
+}
+.tier h3 { font-family: var(--font-title); font-weight: 400; letter-spacing: 2px; font-size: 26px; margin: 0; color: var(--bg-header); }
+.tier-price { font-weight: 700; font-size: 22px; margin: 4px 0; }
+.tier-tagline { color: var(--gray); margin: 0 0 12px; font-size: 15px; }
+.tier ul { padding-left: 18px; margin: 0; font-size: 15px; }
+.tier-recommended { border: 3px solid var(--green); box-shadow: 0 4px 16px rgba(0, 150, 143, 0.18); }
+.tier-badge {
+  position: absolute; top: -13px; left: 16px; background: var(--yellow); color: var(--black);
+  font-family: var(--font-title); letter-spacing: 2px; font-size: 16px; padding: 2px 10px; border-radius: 3px;
+}
+
+/* passos */
+.steps { list-style: none; padding: 0; counter-reset: step; }
+.steps li { position: relative; padding: 0 0 18px 48px; counter-increment: step; margin: 0; }
+.steps li::before {
+  content: counter(step); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--bg-header); color: var(--white); font-family: var(--font-title); font-size: 20px;
+  display: flex; align-items: center; justify-content: center;
+}
+.step-when { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--green); font-weight: 700; }
+.step-text { display: block; }
+
+/* preço */
+.package-price { background: #f4f8f8; border-left: 5px solid var(--green); padding: 20px; border-radius: 3px; }
+.price-amount { font-family: var(--font-title); font-size: 44px; letter-spacing: 2px; margin: 0; color: var(--bg-header); line-height: 1.1; }
+.price-caption { margin: 4px 0 12px; color: var(--gray); }
+
+/* perguntas */
+.faq-item { border-bottom: 1px solid var(--gray-light); padding: 12px 0; }
+.faq-item summary { cursor: pointer; font-weight: 700; }
+.faq-item p { margin: 8px 0 0; }
+
+.package-cta { text-align: left; padding: 28px 0 0; border-top: 1px solid var(--gray-light); }
+
+/* rodapé */
+.page-footer { background: var(--bg-header); color: var(--text-white); padding: 28px var(--side); text-align: center; }
+.page-footer a { color: var(--text-white); }
+.page-footer p { margin: 0 0 10px; }
+.page-social { list-style: none; display: flex; justify-content: center; gap: 18px; padding: 0; margin: 0 0 10px; }
+.page-footer .page-button-secondary { color: var(--text-white); border-color: var(--text-white); }
+.page-copy { font-size: 13px; opacity: 0.7; }
