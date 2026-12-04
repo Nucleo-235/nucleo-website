@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "live-website": "nucleo-house-website",
+    "default": "nucleo-house-website"
+  },
+  "targets": {},
+  "etags": {}
+}
